@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-22T11:22:22.1883074Z",
+  "passed": true,
+  "evidence": {
+    "audit_events": 1,
+    "outbox_events": 2,
+    "delivery_state": "replied|pending",
+    "message_public_id": "12e16eee-931d-44b1-af01-735760d76718",
+    "migration_version": 81,
+    "private_event_copies": 0
+  },
+  "assertions": {
+    "public_message_created": true,
+    "anonymous_admin_rejected": true,
+    "permission_list_exact": true,
+    "next_admin_page_native": true,
+    "reply_queued": true,
+    "reply_replay_idempotent": true,
+    "second_reply_rejected": true,
+    "database_delivery_pending": true,
+    "audit_and_safe_events": true,
+    "deletion_and_replay": true,
+    "deleted_message_hidden": true,
+    "legacy_admin_redirect": true,
+    "database_migration_81": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-11T09:17:49.8229352Z",
+  "endpoints": {
+    "api": "http://localhost:8081",
+    "web": "http://localhost:3000"
+  },
+  "fixture": {
+    "public_id": "4fa1b2e2-b805-42a6-8aaf-01488bfc6964",
+    "title": "QA Interopérabilité scientifique 4fa1b2e2",
+    "doi": "10.5555/interop.4fa1b2e2"
+  },
+  "citations": {
+    "bib": {
+      "api_status": 200,
+      "web_status": 200,
+      "content_type": "application/x-bibtex; charset=utf-8",
+      "type_valid": true,
+      "disposition_valid": true,
+      "body_valid": true,
+      "json_valid": true,
+      "parity": true
+    },
+    "ris": {
+      "api_status": 200,
+      "web_status": 200,
+      "content_type": "application/x-research-info-systems; charset=utf-8",
+      "type_valid": true,
+      "disposition_valid": true,
+      "body_valid": true,
+      "json_valid": true,
+      "parity": true
+    },
+    "json": {
+      "api_status": 200,
+      "web_status": 200,
+      "content_type": "application/vnd.citationstyles.csl+json; charset=utf-8",
+      "type_valid": true,
+      "disposition_valid": true,
+      "body_valid": true,
+      "json_valid": true,
+      "parity": true
+    }
+  },
+  "compatibility": {
+    "legacy_status": 308,
+    "legacy_location": "/research/4fa1b2e2-b805-42a6-8aaf-01488bfc6964/citations/bib",
+    "invalid_format_status": 404,
+    "detail_status": 200,
+    "detail_links": true
+  },
+  "oai": {
+    "identify": true,
+    "metadata_formats": true,
+    "sets": true,
+    "identifiers": true,
+    "records": true,
+    "get_record": true,
+    "bad_verb": true,
+    "bad_format": true,
+    "bad_date": true,
+    "missing_identifier": true,
+    "xml_valid": true
+  },
+  "tests": "go-test-linux+go-vet+next-quality-passed"
+}

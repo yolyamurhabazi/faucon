@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-04T13:54:15.4668400Z",
+  "passed": true,
+  "evidence": {
+    "audits": 5,
+    "updated_version": 2,
+    "root_public_id": "3084eb6e-80fb-446e-8e47-71a4be00f7d2",
+    "outbox_events": 5,
+    "child_public_id": "a8ff9885-e4d2-4303-9b32-22769e21f1e9",
+    "imported_snapshot": "dfda0efc-d18d-36c5-fe03-5c2b6fe70970|1|digital-skills|true|1|en|Digital Skills|2|1",
+    "migration_version": 105,
+    "created_version": 1
+  },
+  "assertions": {
+    "migration_104_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "duplicate_slug_is_rejected": true,
+    "two_level_hierarchy_is_created": true,
+    "third_level_hierarchy_is_rejected": true,
+    "filters_detail_and_parent_options_are_native": true,
+    "update_is_versioned_and_replay_safe": true,
+    "stale_version_is_rejected": true,
+    "categories_with_children_or_courses_are_protected": true,
+    "deletion_and_replay_are_exact": true,
+    "imported_category_and_course_relations_are_unchanged": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

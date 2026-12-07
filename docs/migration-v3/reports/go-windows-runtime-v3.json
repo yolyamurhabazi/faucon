@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-26T13:55:22.3844776Z",
+  "passed": true,
+  "runtime": {
+    "operating_system": "windows",
+    "go_version": "go version go1.27.0 windows/amd64",
+    "architecture": "amd64",
+    "parallelism": 1,
+    "cache": "C:\\laragon\\www\\lms\\storage\\app\\windows-go-runtime\\cache",
+    "temporary_directory": "C:\\laragon\\www\\lms\\storage\\app\\windows-go-runtime\\tmp"
+  },
+  "assertions": {
+    "full_test_suite": true,
+    "go_vet": true,
+    "isolated_cache": true
+  },
+  "notes": [
+    "The Windows build uses a workspace-scoped cache because the previous global cache contained a symbolic-link loop.",
+    "Integration tests that require LMS_TEST_POSTGRES_URL retain their explicit opt-in behavior; the complete real-database suite remains separately exercised in WSL.",
+    "The native Windows API runtime itself is verified against the live WSL PostgreSQL and Redis services by prove-dual-api-runtime.ps1."
+  ]
+}

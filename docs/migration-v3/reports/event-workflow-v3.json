@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-08T10:32:10.6402436Z",
+  "endpoints": {
+    "api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "catalog": {
+    "status": 200,
+    "total": 1,
+    "public_visible": true,
+    "private_hidden": true,
+    "category_visible": true
+  },
+  "detail": {
+    "status": 200,
+    "tickets": 1,
+    "speakers": 1,
+    "location": "Kinshasa",
+    "private_fields_exposed": []
+  },
+  "security": {
+    "anonymous_rejected": true,
+    "csrf_rejected": true,
+    "report_status": 201,
+    "replay_status": 200,
+    "reused": true,
+    "conflict_rejected": true
+  },
+  "discovery": {
+    "status": 200,
+    "results": 1,
+    "canonical": "/events/rencontre-event78dedb7b33"
+  },
+  "rendering": {
+    "list_status": 200,
+    "detail_status": 200,
+    "title_present": true,
+    "ticket_present": true,
+    "speaker_present": true,
+    "raw_html_not_rendered": true,
+    "empty_image_absent": true
+  },
+  "persistence": {
+    "reports": 1,
+    "outbox": 1,
+    "audit": 1
+  },
+  "tests": "passed"
+}

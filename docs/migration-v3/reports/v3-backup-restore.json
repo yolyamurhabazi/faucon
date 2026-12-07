@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T18:07:55.0064411Z",
+  "status": "PASS",
+  "scope": "local-disaster-recovery-proof",
+  "source_database": "lms_v3",
+  "restore_database": "lms_v3_restore_check_20261020180743",
+  "migration_version": 78,
+  "elapsed_seconds": 11.273,
+  "backup": {
+    "root": "C:\\laragon\\backups\\lms-v3\\backup-20261020T180743Z",
+    "encrypted": false,
+    "production_eligible": false,
+    "database_bytes": 1630229,
+    "database_sha256": "0f70b4ecc58b9dd7dab714e63f48cbd289c28d83c5d96d0cc4c83d8eed87fb6c",
+    "storage_bytes": 787651,
+    "storage_sha256": "65b5d6bc71a82bd24e587c49bc4d57a0a14ac57d0252eee3e56089cdfe02b486"
+  },
+  "verification": {
+    "exact_table_counts_match": true,
+    "table_count": 227,
+    "private_file_inventory_match": true,
+    "private_file_count": 1,
+    "private_file_bytes": 886915,
+    "unvalidated_foreign_keys": 0,
+    "unbalanced_ledger_transactions": 0,
+    "invalid_tax_document_hashes": 0
+  }
+}

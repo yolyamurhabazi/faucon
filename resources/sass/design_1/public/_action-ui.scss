@@ -1,0 +1,180 @@
+.ui-action {
+    align-items: center;
+    border-radius: 10px;
+    display: inline-flex;
+    gap: 7px;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    position: relative;
+    transition: background-color .18s ease, color .18s ease, opacity .18s ease, transform .18s ease;
+
+    .ui-action__icon { flex: 0 0 auto; }
+    .ui-action__count { font-variant-numeric: tabular-nums; }
+
+    &:focus-visible {
+        box-shadow: 0 0 0 3px rgba(var(--primary-rgb, 67, 97, 238), .2);
+        outline: 0;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] { cursor: wait; opacity: .62; }
+
+    &.is-active { color: var(--primary) !important; }
+    &.ui-action--danger { color: var(--danger) !important; }
+    &.ui-action--compact { padding-left: 10px; padding-right: 10px; }
+    &.ui-action--compact .ui-action__label {
+        border: 0;
+        clip: rect(0 0 0 0);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+}
+
+.ui-action.loadingbar .ui-action__icon { opacity: .25; }
+
+.ui-avatar {
+    align-items: center;
+    background: var(--gray-100);
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    display: inline-flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+        display: block;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+    }
+}
+
+@each $avatar-size in 24, 28, 32, 36, 40, 48, 56, 64 {
+    .ui-avatar--#{$avatar-size} {
+        height: #{$avatar-size}px;
+        width: #{$avatar-size}px;
+    }
+}
+
+.ui-comment {
+    align-items: flex-start;
+    display: flex;
+    gap: 9px;
+    min-width: 0;
+
+    & + & { margin-top: 12px; }
+
+    &__content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    &__bubble {
+        background: var(--gray-100);
+        border-radius: 4px 16px 16px 16px;
+        color: var(--gray-600);
+        padding: 10px 13px;
+        width: fit-content;
+        max-width: min(100%, 720px);
+        overflow-wrap: anywhere;
+    }
+
+    &__header {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 9px;
+        justify-content: space-between;
+    }
+
+    &__actions {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 3px;
+    }
+
+    &__replies {
+        border-left: 2px solid var(--gray-200);
+        margin-left: 17px;
+        padding-left: 17px;
+    }
+
+    &--reply { margin-top: 10px; }
+}
+
+.ui-message-row {
+    align-items: flex-end;
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+
+    &--mine { flex-direction: row-reverse; }
+
+    &__bubble {
+        background: var(--gray-100);
+        border-radius: 16px 16px 16px 4px;
+        max-width: min(78%, 620px);
+        overflow-wrap: anywhere;
+        padding: 9px 12px;
+    }
+
+    &--mine &__bubble {
+        background: var(--primary-20);
+        border-radius: 16px 16px 4px 16px;
+    }
+}
+
+.ui-module-heading {
+    align-items: center;
+    display: flex;
+    gap: 9px;
+
+    .icons { color: var(--primary); flex: 0 0 auto; }
+}
+
+.ui-stat {
+    align-items: center;
+    display: inline-flex;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.ui-expandable-text {
+    --ui-expandable-lines: 5;
+
+    .ui-expandable-text__content {
+        overflow-wrap: anywhere;
+        white-space: pre-line;
+    }
+
+    &.is-collapsible:not(.is-expanded) .ui-expandable-text__content {
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--ui-expandable-lines);
+        display: -webkit-box;
+        overflow: hidden;
+    }
+
+    .ui-expandable-text__toggle {
+        margin-top: 5px;
+        min-height: 32px;
+        padding: 2px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .ui-expandable-text { --ui-expandable-lines: 3; }
+    .ui-action { gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-action { transition: none; }
+}

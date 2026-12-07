@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-26T14:51:51.0309154Z",
+  "assertions": {
+    "migration_version_88": true,
+    "session_required": true,
+    "empty_workspace_is_authoritative": true,
+    "csrf_required": true,
+    "package_created": true,
+    "create_replay_idempotent": true,
+    "public_catalog_and_page_native": true,
+    "paid_package_cannot_bypass_checkout": true,
+    "paid_package_cart_is_realtime_and_removable": true,
+    "divergent_replay_rejected": true,
+    "owner_isolation": true,
+    "package_updated": true,
+    "native_page_authenticated": true,
+    "sold_workspace_filtered": true,
+    "purchased_workspace_scoped": true,
+    "sales_outsider_isolated": true,
+    "sold_and_purchased_pages_native": true,
+    "session_workspaces_scoped": true,
+    "session_schedule_idempotent": true,
+    "session_access_encrypted_and_scoped": true,
+    "session_pages_native": true,
+    "session_finish_idempotent_and_revokes_access": true,
+    "sold_package_protected": true,
+    "deletion_replay_idempotent": true,
+    "persistence_audited": true,
+    "openapi_seventeen_operations": true,
+    "repository_security_tests": true
+  },
+  "evidence": {
+    "persistence": "0|5|5|4|1",
+    "package_public_id": "cb87ff53-5c1d-43b2-921e-e977c7cbfdd6"
+  },
+  "result": "passed"
+}

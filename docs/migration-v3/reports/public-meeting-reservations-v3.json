@@ -1,0 +1,30 @@
+﻿{
+    "schema_version":  1,
+    "generated_at":  "2026-10-30T04:44:12.4633885Z",
+    "result":  "passed",
+    "assertions":  {
+                       "migration_89_applied":  true,
+                       "api_and_web_are_reachable":  true,
+                       "public_availability_is_visible":  true,
+                       "pricing_is_server_authoritative":  true,
+                       "native_page_preserves_booking_ui":  true,
+                       "anonymous_mutation_is_rejected":  true,
+                       "csrf_is_required":  true,
+                       "bff_reservation_succeeds":  true,
+                       "reservation_is_idempotent":  true,
+                       "slot_is_held_after_checkout_creation":  true,
+                       "booking_and_cart_are_atomic":  true,
+                       "audit_and_outbox_are_atomic":  true,
+                       "openapi_has_both_public_operations":  true,
+                       "authorization_catalog_is_current":  true,
+                       "repository_and_payment_tests_pass":  true
+                   },
+    "evidence":  {
+                     "booking_public_id":  "ac432ed6-0977-4aab-b25a-ac7dcf7dcf79",
+                     "persistence":  "pending|4500|true|true",
+                     "audit_and_outbox":  "1|1",
+                     "selected_date":  "2026-11-02",
+                     "amount_minor":  4500,
+                     "currency":  "USD"
+                 }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T09:27:27.5574220Z",
+  "endpoints": {
+    "windows_api": "http://127.0.0.1:8081",
+    "linux_api": "http://172.31.68.38:8081"
+  },
+  "migration": {
+    "version": 83,
+    "source_meetings": 0,
+    "source_times": 0,
+    "target_meetings": 0,
+    "target_times": 0
+  },
+  "assertions": {
+    "migration_83_applied": true,
+    "source_counts_observed": true,
+    "target_counts_reconciled": true,
+    "reconciliation_checks_passed": true,
+    "strict_import_is_idempotent": true,
+    "native_filters_return_safely": true,
+    "windows_linux_contract_equal": true,
+    "invalid_filters_are_ignored": true,
+    "non_empty_import_fixture_tested": true,
+    "money_and_time_conversion_tested": true,
+    "stale_cleanup_tested": true,
+    "real_database_filter_fixture_tested": true
+  },
+  "result": "passed"
+}

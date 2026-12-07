@@ -1,0 +1,84 @@
+openapi: 3.1.0
+info:
+  title: Learn-to-Impact Platform API
+  version: 3.0.0-development
+  description: Contract-first API exposed by the Go platform backend.
+servers:
+  - url: /
+paths:
+  /api/v3/meta:
+    get:
+      operationId: getPlatformMetadata
+      tags: [Platform]
+      responses:
+        "200":
+          description: Public platform build metadata.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MetadataResponse"
+  /health/live:
+    get:
+      operationId: getPlatformLiveness
+      tags: [Health]
+      responses:
+        "200":
+          description: The API process is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /health/ready:
+    get:
+      operationId: getPlatformReadiness
+      tags: [Health]
+      responses:
+        "200":
+          description: PostgreSQL and Redis are available.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: At least one required dependency is unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+components:
+  schemas:
+    MetadataResponse:
+      type: object
+      required: [success, data]
+      properties:
+        success:
+          type: boolean
+          const: true
+        data:
+          type: object
+          required: [name, version, environment, api_version]
+          properties:
+            name: { type: string }
+            version: { type: string }
+            environment: { type: string }
+            api_version: { type: string, const: v3 }
+    HealthResponse:
+      type: object
+      required: [success, data]
+      properties:
+        success: { type: boolean }
+        data:
+          type: object
+          required: [service, version, environment, status]
+          properties:
+            service: { type: string }
+            version: { type: string }
+            environment: { type: string }
+            status:
+              type: string
+              enum: [live, ready, unavailable]
+            dependencies:
+              type: object
+              additionalProperties:
+                type: string
+                enum: [ready, unavailable]

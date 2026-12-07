@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-10T21:06:48.0211934Z",
+  "endpoints": {
+    "api": "http://localhost:8081",
+    "web": "http://localhost:3000"
+  },
+  "security": {
+    "anonymous_status": 401,
+    "csrf_status": 403,
+    "outsider_status": 404,
+    "author_moderation_status": 403,
+    "private_fields_exposed": []
+  },
+  "authoring": {
+    "create_status": 201,
+    "create_replay_status": 200,
+    "create_reused": true,
+    "divergent_status": 409,
+    "list_status": 200,
+    "list_exact": true,
+    "list_subjects": 1,
+    "list_keywords": 2,
+    "list_contributors": 1,
+    "given_name": "Aubin",
+    "list_identifiers": 1,
+    "update_status": 200,
+    "updated_abstract": "Résumé scientifique modifié 62035f0f",
+    "submit_status": 200,
+    "submitted_state": "submitted",
+    "submitted_update_status": 409
+  },
+  "moderation": {
+    "queue_status": 200,
+    "queue_exact": true,
+    "queue_subjects": 1,
+    "approval_status": 200,
+    "approved_state": "published",
+    "replay_status": 200,
+    "replay_reused": true,
+    "divergent_status": 409,
+    "second_decision_status": 409
+  },
+  "publication": {
+    "api_status": 200,
+    "title": "QA Research Authoring Impact 62035f0f",
+    "subjects": 1,
+    "contributors": 1,
+    "identifiers": 1
+  },
+  "rendering": {
+    "owner_status": 200,
+    "owner_title": true,
+    "editor_status": 200,
+    "editor_title": true,
+    "admin_status": 200,
+    "admin_title": true,
+    "public_status": 200,
+    "public_title": true,
+    "empty_image_absent": true
+  },
+  "persistence": "1|1|2|1|1|1|1|2|4|4|0|0",
+  "tests": "go-test+go-vet+next-quality-passed"
+}

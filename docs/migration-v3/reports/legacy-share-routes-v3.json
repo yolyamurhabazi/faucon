@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T10:51:47.3392602Z",
+  "passed": true,
+  "authority": {
+    "ui": "nextjs",
+    "data": "public_catalogue",
+    "legacy_ui": "retired"
+  },
+  "routes": [
+    "/course/{slug}/share-modal",
+    "/bundles/{slug}/share-modal",
+    "/upcoming_courses/{slug}/share-modal",
+    "/blog/{slug}/share-modal",
+    "/events/{slug}/share-modal",
+    "/jobs/{slug}/share-modal"
+  ],
+  "assertions": {
+    "course_legacy_route_redirects": true,
+    "bundle_legacy_route_redirects": true,
+    "upcoming_legacy_route_redirects": true,
+    "blog_legacy_route_redirects": true,
+    "event_legacy_route_redirects": true,
+    "job_legacy_route_redirects": true,
+    "canonical_course_has_share_action": true,
+    "canonical_bundle_has_share_action": true,
+    "canonical_upcoming_has_share_action": true,
+    "canonical_blog_has_share_action": true,
+    "canonical_event_has_share_action": true,
+    "canonical_job_has_share_action": true
+  },
+  "evidence": {
+    "course": {
+      "status": 308,
+      "location_path": "/course/migration-share-proof",
+      "safe_origin": true
+    },
+    "bundle": {
+      "status": 308,
+      "location_path": "/bundles/migration-share-proof",
+      "safe_origin": true
+    },
+    "upcoming": {
+      "status": 308,
+      "location_path": "/upcoming_courses/migration-share-proof",
+      "safe_origin": true
+    },
+    "blog": {
+      "status": 308,
+      "location_path": "/blog/migration-share-proof",
+      "safe_origin": true
+    },
+    "event": {
+      "status": 308,
+      "location_path": "/events/migration-share-proof",
+      "safe_origin": true
+    },
+    "job": {
+      "status": 308,
+      "location_path": "/jobs/migration-share-proof",
+      "safe_origin": true
+    }
+  }
+}

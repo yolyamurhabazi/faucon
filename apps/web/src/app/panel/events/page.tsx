@@ -1,0 +1,10 @@
+import { DiscoveryShell } from "@/components/discovery/DiscoveryShell";
+import { EventManagementWorkspace } from "@/components/events/EventManagementWorkspace";
+import { Icon } from "@/components/theme/Icon";
+import { EventManagementError, getManagedEvents } from "@/lib/event-management-api";
+
+export const dynamic = "force-dynamic";
+type Search = Promise<Record<string,string|string[]|undefined>>;
+export default async function ManagedEventsPage({searchParams}:{searchParams:Search}){const values=await searchParams;let initial:Awaited<ReturnType<typeof getManagedEvents>>|null=null,access=false;try{initial=await getManagedEvents({status:one(values.status),search:one(values.search),page:positive(one(values.page))})}catch(error){if(error instanceof EventManagementError&&(error.status===401||error.status===403))access=true;else throw error}if(access||!initial)return <Access/>;return <DiscoveryShell activeModule="managed-events" railIcon="calendar" railItems={[{href:"/panel/events/new",title:"Créer un événement",meta:"Préparer un nouveau dossier"},{href:"/panel/events/check-in",title:"Contrôle des entrées",meta:"Valider les billets signés"},{href:"/panel/event-tickets",title:"Mes billets",meta:"Portefeuille personnel"},{href:"/events",title:"Catalogue public",meta:"Voir les événements publiés"}]} railTitle="Événements" searchAction="/panel/events" searchPlaceholder="Rechercher un événement"><EventManagementWorkspace initial={initial}/></DiscoveryShell>}
+function Access(){return <DiscoveryShell activeModule="managed-events"><section className="bg-white rounded-24 p-40 text-center"><Icon name="shield-tick" size={44}/><h1 className="font-24 mt-12">Accès organisateur requis</h1><p className="font-12 text-gray-500 mb-0">Connectez-vous avec un compte autorisé à créer et gérer des événements.</p></section></DiscoveryShell>}
+function one(value:string|string[]|undefined){return(Array.isArray(value)?value[0]:value??"").trim()}function positive(value:string){const number=Number(value);return Number.isSafeInteger(number)&&number>0?number:1}

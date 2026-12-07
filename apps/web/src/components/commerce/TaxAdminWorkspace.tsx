@@ -1,0 +1,65 @@
+"use client";
+
+import type { Route } from "next";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef, useState, useTransition, type FormEvent } from "react";
+
+import { Icon } from "@/components/theme/Icon";
+import type { CommerceTaxRule, CommerceTaxSummary } from "@/lib/commerce-api";
+
+export interface TaxAdminFilters { country: string; taxClass: string; status: string; currency: string; startDate: string; endDate: string; page: number; }
+interface InitialData { rules: CommerceTaxRule[]; summary: CommerceTaxSummary; pagination: { current_page: number; last_page: number; per_page: number; total: number }; }
+type RuleDialog = { kind: "create" } | { kind: "edit"; rule: CommerceTaxRule };
+
+const taxClassLabels: Record<CommerceTaxRule["tax_class"], string> = { course: "Cours", bundle: "Packs de cours", event_ticket: "Billets", meeting_package: "Forfaits de rendez-vous", meeting_booking: "Rendez-vous", digital_product: "Produits numériques", physical_product: "Produits physiques" };
+
+export function TaxAdminWorkspace({ initial, filters }: { initial: InitialData; filters: TaxAdminFilters }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  const [dialog, setDialog] = useState<RuleDialog | null>(null);
+  const submitFilters = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget), query = new URLSearchParams();
+    for (const key of ["country", "tax_class", "status", "currency", "start", "end"]) { const value = String(form.get(key) ?? "").trim(); if (value) query.set(key, value); }
+    startTransition(() => router.push(`/panel/admin/tax${query.size ? `?${query}` : ""}` as Route));
+  };
+  return <section className="tax-admin" aria-busy={pending}>
+    <header className="offline-admin__hero bg-white rounded-16 p-24"><div><span className="font-12 text-gray-500 text-uppercase">Conformité commerciale</span><h1 className="font-24 font-weight-bold mb-0">Taxes et reçus</h1><p className="font-13 text-gray-500 mt-8 mb-0">Versionnez les règles par pays et contrôlez les reçus et avoirs réellement émis.</p></div><button className="btn btn-primary" onClick={() => setDialog({ kind: "create" })} type="button"><Icon name="receipt-item" size={18} /><span className="ml-6">Nouvelle règle</span></button></header>
+    <div className="offline-admin__stats mt-16"><TaxStat icon="receipt-item" label="Reçus" value={initial.summary.receipt_count} /><TaxStat icon="repeat" label="Avoirs" tone="warning" value={initial.summary.credit_count} /><TaxStat icon="discount-shape" label="Taxe nette" money={[initial.summary.net_tax_minor, initial.summary.currency]} /><TaxStat icon="card" label="Total net" money={[initial.summary.net_total_minor, initial.summary.currency]} /></div>
+    <form className="tax-admin__filters bg-white rounded-16 p-16 mt-16" method="get" onSubmit={submitFilters}><label><span>Pays</span><input defaultValue={filters.country} maxLength={2} name="country" pattern="[A-Za-z]{2}" placeholder="CD" /></label><label><span>Classe</span><select defaultValue={filters.taxClass} name="tax_class"><option value="">Toutes</option>{Object.entries(taxClassLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><label><span>Statut</span><select defaultValue={filters.status} name="status"><option value="">Tous</option><option value="active">Actif</option><option value="inactive">Inactif</option></select></label><label><span>Devise du rapport</span><input defaultValue={filters.currency} maxLength={3} minLength={3} name="currency" pattern="[A-Za-z]{3}" required /></label><label><span>Du</span><input defaultValue={filters.startDate} name="start" required type="date" /></label><label><span>Au</span><input defaultValue={filters.endDate} name="end" required type="date" /></label><button className="btn btn-primary" disabled={pending} type="submit"><Icon name="search-status" size={18} /><span className="ml-6">Actualiser</span></button></form>
+    <div className="d-flex align-items-center justify-content-between mt-16 mb-12"><p className="font-13 text-gray-500 mb-0">{initial.pagination.total} règle{initial.pagination.total === 1 ? "" : "s"}</p>{filters.country || filters.taxClass || filters.status || filters.page > 1 ? <Link className="font-13 text-primary" href="/panel/admin/tax">Réinitialiser les règles</Link> : null}</div>
+    {initial.rules.length ? <div className="tax-admin__list">{initial.rules.map((rule) => <TaxRuleCard key={rule.public_id} onEdit={() => setDialog({ kind: "edit", rule })} rule={rule} />)}</div> : <div className="bg-white rounded-16 p-40 text-center"><Icon name="receipt-item" size={44} /><h2 className="font-18 mt-12">Aucune règle trouvée</h2><p className="font-13 text-gray-500 mb-0">Ajoutez une règle versionnée ou modifiez les filtres.</p></div>}
+    <TaxPagination filters={filters} page={initial.pagination.current_page} pages={initial.pagination.last_page} />
+    {dialog ? <TaxRuleDialog dialog={dialog} key={dialog.kind === "edit" ? dialog.rule.public_id : "create"} onClose={() => setDialog(null)} onSuccess={() => { setDialog(null); router.refresh(); }} /> : null}
+  </section>;
+}
+
+function TaxStat({ icon, label, value, money, tone = "primary" }: { icon: "receipt-item" | "repeat" | "discount-shape" | "card"; label: string; value?: number; money?: [number, string]; tone?: string }) { return <article className="offline-admin__stat bg-white rounded-16 p-16"><span className={`offline-admin__stat-icon is-${tone}`}><Icon name={icon} size={21} /></span><span>{label}</span><strong>{money ? formatMoney(money[0], money[1]) : value ?? 0}</strong></article>; }
+
+function TaxRuleCard({ rule, onEdit }: { rule: CommerceTaxRule; onEdit: () => void }) {
+  return <article className="tax-rule-card bg-white rounded-16 p-16"><span className={`tax-rule-card__icon is-${rule.status}`}><Icon name="receipt-item" size={23} /></span><div className="tax-rule-card__identity"><h2>{rule.name}</h2><p>{rule.country_code} · {taxClassLabels[rule.tax_class]}</p><small>Depuis le {formatDate(rule.valid_from)}{rule.valid_until ? ` jusqu’au ${formatDate(rule.valid_until)}` : " · sans date de fin"}</small></div><strong className="tax-rule-card__rate">{formatRate(rule.rate_basis_points)}</strong><span className={`commerce-status is-${rule.status}`}>{rule.status === "active" ? "Actif" : "Inactif"}</span><button aria-label={`Modifier ${rule.name}`} className="public-discovery-icon-btn" onClick={onEdit} title="Modifier" type="button"><Icon name="edit-2" size={18} /></button></article>;
+}
+
+function TaxRuleDialog({ dialog, onClose, onSuccess }: { dialog: RuleDialog; onClose: () => void; onSuccess: () => void }) {
+  const rule = dialog.kind === "edit" ? dialog.rule : null;
+  const [busy, setBusy] = useState(false), [error, setError] = useState("");
+  const requestID = useRef(crypto.randomUUID());
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setBusy(true); setError(""); const form = new FormData(event.currentTarget);
+    const validFrom = new Date(String(form.get("valid_from") ?? "")), validUntilRaw = String(form.get("valid_until") ?? "").trim(), validUntil = validUntilRaw ? new Date(validUntilRaw) : null;
+    if (!Number.isFinite(validFrom.getTime()) || validUntil && (!Number.isFinite(validUntil.getTime()) || validUntil <= validFrom)) { setError("La période de validité est invalide."); setBusy(false); return; }
+    const body = { country_code: String(form.get("country_code") ?? "").trim().toUpperCase(), tax_class: String(form.get("tax_class") ?? ""), name: String(form.get("name") ?? "").trim(), rate_basis_points: Number(form.get("rate_basis_points")), status: String(form.get("status") ?? "active"), valid_from: validFrom.toISOString(), valid_until: validUntil?.toISOString() ?? "" };
+    const endpoint = rule ? `/api/v3/admin/tax-rules/${rule.public_id}` : "/api/v3/admin/tax-rules";
+    try { const response = await fetch(endpoint, { method: rule ? "PATCH" : "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken(), "Idempotency-Key": requestID.current }, body: JSON.stringify(body) }); const payload = await response.json() as { success?: boolean; error?: { message?: string } }; if (!response.ok || !payload.success) throw new Error(payload.error?.message ?? "La règle fiscale n’a pas été enregistrée."); onSuccess(); }
+    catch (caught) { setError(caught instanceof Error ? caught.message : "La règle fiscale n’a pas été enregistrée."); } finally { setBusy(false); }
+  };
+  return <div className="admin-enrollment-dialog" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }} role="presentation"><div aria-labelledby="taxRuleDialogTitle" aria-modal="true" className="admin-enrollment-dialog__panel discount-dialog bg-white rounded-16" role="dialog"><header><div><span className="font-11 text-gray-500 text-uppercase">Règle versionnée</span><h2 className="font-20 mb-0" id="taxRuleDialogTitle">{rule ? "Modifier la règle" : "Créer une règle"}</h2></div><button aria-label="Fermer" className="public-discovery-icon-btn" disabled={busy} onClick={onClose} type="button"><Icon name="close-circle" size={21} /></button></header><form onSubmit={submit}><div className="discount-dialog__grid"><label><span>Pays (ISO)</span><input autoFocus defaultValue={rule?.country_code ?? "CD"} maxLength={2} minLength={2} name="country_code" pattern="[A-Za-z]{2}" required /></label><label><span>Classe fiscale</span><select defaultValue={rule?.tax_class ?? "course"} name="tax_class">{Object.entries(taxClassLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><label><span>Nom affiché</span><input defaultValue={rule?.name} maxLength={120} minLength={2} name="name" required /></label><label><span>Taux (points de base)</span><input defaultValue={rule?.rate_basis_points ?? 0} max="10000" min="0" name="rate_basis_points" required type="number" /><small>1 500 = 15 %</small></label><label><span>Statut</span><select defaultValue={rule?.status ?? "active"} name="status"><option value="active">Actif</option><option value="inactive">Inactif</option></select></label><label><span>Début</span><input defaultValue={localDate(rule?.valid_from)} name="valid_from" required type="datetime-local" /></label><label><span>Fin facultative</span><input defaultValue={rule?.valid_until ? localDate(rule.valid_until) : ""} name="valid_until" type="datetime-local" /></label></div><p className="font-11 text-gray-500">Deux règles actives ne peuvent pas couvrir le même pays, la même classe et une période commune.</p>{error ? <p className="admin-enrollment-dialog__error" role="alert">{error}</p> : null}<footer><button className="btn btn-outline-primary" disabled={busy} onClick={onClose} type="button">Annuler</button><button className="btn btn-primary" disabled={busy} type="submit"><Icon name={busy ? "refresh-2" : "shield-tick"} size={17} /><span className="ml-6">{busy ? "Enregistrement…" : "Enregistrer"}</span></button></footer></form></div></div>;
+}
+
+function TaxPagination({ filters, page, pages }: { filters: TaxAdminFilters; page: number; pages: number }) { if (pages <= 1) return null; const href = (target: number) => { const query = new URLSearchParams({ currency: filters.currency, start: filters.startDate, end: filters.endDate, page: String(target) }); if (filters.country) query.set("country", filters.country); if (filters.taxClass) query.set("tax_class", filters.taxClass); if (filters.status) query.set("status", filters.status); return `/panel/admin/tax?${query}` as Route; }; return <nav aria-label="Pagination des règles fiscales" className="d-flex align-items-center justify-content-center gap-8 mt-20">{page > 1 ? <Link className="btn btn-outline-primary btn-sm" href={href(page - 1)}>Précédent</Link> : null}<span className="font-13 text-gray-500">Page {page} sur {pages}</span>{page < pages ? <Link className="btn btn-outline-primary btn-sm" href={href(page + 1)}>Suivant</Link> : null}</nav>; }
+function csrfToken() { const raw = document.cookie.split(";").map((value) => value.trim()).find((value) => value.startsWith("lms_csrf_v3="))?.split("=").slice(1).join("=") ?? ""; try { return decodeURIComponent(raw); } catch { return raw; } }
+function localDate(value?: string) { const date = value ? new Date(value) : new Date(); return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16); }
+function formatDate(value: string) { return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: "Africa/Johannesburg" }).format(new Date(value)); }
+function formatMoney(amount: number, currency: string) { return new Intl.NumberFormat("fr-FR", { style: "currency", currency }).format(amount / 100); }
+function formatRate(rate: number) { return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(rate / 100) + " %"; }

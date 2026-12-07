@@ -1,0 +1,105 @@
+-- +goose Up
+CREATE TABLE learning.meeting_packages (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    legacy_id bigint UNIQUE,
+    creator_id uuid NOT NULL REFERENCES identity.accounts(id) ON DELETE CASCADE,
+    icon_path text,
+    duration_quantity integer NOT NULL CHECK (duration_quantity > 0),
+    duration_unit varchar(8) NOT NULL CHECK (duration_unit IN ('day','week','month','year')),
+    session_count integer NOT NULL CHECK (session_count > 0),
+    session_duration_minutes integer NOT NULL CHECK (session_duration_minutes > 0),
+    currency char(3) NOT NULL CHECK (currency = upper(currency)),
+    price_minor bigint CHECK (price_minor IS NULL OR price_minor >= 0),
+    discount_percent integer CHECK (discount_percent IS NULL OR discount_percent BETWEEN 0 AND 100),
+    enabled boolean NOT NULL DEFAULT false,
+    created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX learning_meeting_packages_creator_idx
+    ON learning.meeting_packages(creator_id,enabled,created_at DESC,id DESC);
+
+CREATE TABLE learning.meeting_package_translations (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    legacy_id bigint UNIQUE,
+    meeting_package_id uuid NOT NULL REFERENCES learning.meeting_packages(id) ON DELETE CASCADE,
+    locale varchar(35) NOT NULL CHECK (btrim(locale) <> ''),
+    title varchar(255) NOT NULL CHECK (btrim(title) <> ''),
+    UNIQUE(meeting_package_id,locale)
+);
+
+CREATE INDEX learning_meeting_package_translations_lookup_idx
+    ON learning.meeting_package_translations(meeting_package_id,locale);
+
+CREATE TABLE learning.meeting_package_sales (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    legacy_id bigint UNIQUE,
+    meeting_package_id uuid NOT NULL REFERENCES learning.meeting_packages(id) ON DELETE RESTRICT,
+    learner_id uuid NOT NULL REFERENCES identity.accounts(id) ON DELETE RESTRICT,
+    sale_id uuid REFERENCES commerce.sales(id) ON DELETE RESTRICT,
+    session_duration_minutes integer NOT NULL CHECK (session_duration_minutes > 0),
+    currency char(3) NOT NULL CHECK (currency = upper(currency)),
+    paid_amount_minor bigint CHECK (paid_amount_minor IS NULL OR paid_amount_minor >= 0),
+    paid_at timestamptz NOT NULL,
+    expires_at timestamptz NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT learning_meeting_package_sale_period CHECK (paid_at <= expires_at)
+);
+
+CREATE INDEX learning_meeting_package_sales_learner_idx
+    ON learning.meeting_package_sales(learner_id,expires_at DESC,id DESC);
+CREATE INDEX learning_meeting_package_sales_package_idx
+    ON learning.meeting_package_sales(meeting_package_id,expires_at DESC,id DESC);
+CREATE INDEX learning_meeting_package_sales_sale_idx
+    ON learning.meeting_package_sales(sale_id,id) WHERE sale_id IS NOT NULL;
+
+CREATE TABLE learning.meeting_package_sessions (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    legacy_id bigint UNIQUE,
+    meeting_package_sale_id uuid NOT NULL REFERENCES learning.meeting_package_sales(id) ON DELETE CASCADE,
+    creator_id uuid NOT NULL REFERENCES identity.accounts(id) ON DELETE RESTRICT,
+    sequence_number integer NOT NULL CHECK (sequence_number > 0),
+    scheduled_at timestamptz,
+    duration_minutes integer NOT NULL CHECK (duration_minutes > 0),
+    provider varchar(32),
+    status varchar(16) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','active','inactive','finished','canceled')),
+    access_details_encrypted bytea,
+    access_details_digest char(64),
+    access_configured_at timestamptz,
+    finished_at timestamptz,
+    finished_by uuid REFERENCES identity.accounts(id) ON DELETE RESTRICT,
+    created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(meeting_package_sale_id,sequence_number),
+    CONSTRAINT learning_meeting_package_session_access_pair CHECK (
+        (access_details_encrypted IS NULL AND access_details_digest IS NULL AND access_configured_at IS NULL)
+        OR (access_details_encrypted IS NOT NULL AND access_details_digest IS NOT NULL AND access_configured_at IS NOT NULL)
+    ),
+    CONSTRAINT learning_meeting_package_session_finished_pair CHECK (
+        (status = 'finished' AND finished_at IS NOT NULL)
+        OR (status <> 'finished' AND finished_at IS NULL AND finished_by IS NULL)
+    )
+);
+
+CREATE INDEX learning_meeting_package_sessions_sale_idx
+    ON learning.meeting_package_sessions(meeting_package_sale_id,sequence_number,id);
+CREATE INDEX learning_meeting_package_sessions_schedule_idx
+    ON learning.meeting_package_sessions(status,scheduled_at,id)
+    WHERE status IN ('draft','active');
+
+COMMENT ON TABLE learning.meeting_packages IS
+    'Instructor-owned meeting packages. Prices are stored in integer minor currency units.';
+COMMENT ON TABLE learning.meeting_package_sessions IS
+    'Sessions generated by a package sale. Access details are authenticated ciphertext and never plaintext.';
+
+REVOKE ALL ON learning.meeting_packages FROM PUBLIC;
+REVOKE ALL ON learning.meeting_package_translations FROM PUBLIC;
+REVOKE ALL ON learning.meeting_package_sales FROM PUBLIC;
+REVOKE ALL ON learning.meeting_package_sessions FROM PUBLIC;
+
+-- +goose Down
+DROP TABLE IF EXISTS learning.meeting_package_sessions;
+DROP TABLE IF EXISTS learning.meeting_package_sales;
+DROP TABLE IF EXISTS learning.meeting_package_translations;
+DROP TABLE IF EXISTS learning.meeting_packages;

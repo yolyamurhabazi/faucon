@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-17T15:29:42.9668192Z",
+  "migration": {
+    "parity": "follows=2|2,professional_blocks=0|0,professional_connections=1|1",
+    "idempotent": true
+  },
+  "security": {
+    "anonymous": 401,
+    "missing_csrf": 403,
+    "foreign_response": 404,
+    "bilateral_block": 403,
+    "non_administrator_permission": true,
+    "private_reason_leaks": 0
+  },
+  "idempotency": {
+    "request_replay": 200,
+    "request_reused": true,
+    "same_connection": true,
+    "divergent": 409,
+    "follow_replay": 200,
+    "follow_reused": true
+  },
+  "workflow": {
+    "request": 201,
+    "accept": 200,
+    "follow": 200,
+    "connected_count": 1,
+    "following_count": 1,
+    "block": 200,
+    "blocked_count": 1,
+    "blocked_connections": 0,
+    "unblock": 200,
+    "second_request": 201,
+    "second_accept": 200,
+    "disconnect": 200,
+    "final_connections": 0
+  },
+  "rendering": {
+    "page": 200,
+    "marker": true
+  },
+  "persistence": "3|0|8|8|4"
+}

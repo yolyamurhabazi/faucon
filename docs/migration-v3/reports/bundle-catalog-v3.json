@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T21:03:21.9719068Z",
+  "endpoints": {
+    "api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "catalog": {
+    "status": 200,
+    "total": 1,
+    "filtered_status": 200,
+    "filtered_total": 1,
+    "filtered_slug": "pack-migration-preuvef63c338b7d"
+  },
+  "detail": {
+    "status": 200,
+    "public_id": "c7421d09-ef9e-4b41-ad27-9cd8186bebab",
+    "slug": "pack-migration-preuvef63c338b7d",
+    "courses": 1,
+    "duration_minutes": 150,
+    "missing_status": 404,
+    "private_fields_exposed": []
+  },
+  "discovery": {
+    "status": 200,
+    "bundle_results": 1,
+    "canonical_path": "/bundles/pack-migration-preuvef63c338b7d"
+  },
+  "rendering": {
+    "catalog_status": 200,
+    "detail_status": 200,
+    "catalog_title_present": true,
+    "detail_title_present": true,
+    "included_course_present": true,
+    "broken_empty_image_absent": true
+  },
+  "security": {
+    "private_fields_absent": true,
+    "visibility_and_blocking_integration_tests": "passed",
+    "public_identifier_is_uuid": true
+  }
+}

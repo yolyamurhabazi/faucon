@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T08:46:19.6019540Z",
+  "passed": true,
+  "evidence": {
+    "target_public_id": "8bfb5a63-ddfc-40d9-89e7-8cb419777eb0",
+    "request_public_id": "08a641ef-aac7-4e3e-9517-b2da9190fd5a",
+    "active_source_rows": 0,
+    "audit_events": 6,
+    "private_event_copies": 0,
+    "migration_version": 98,
+    "target_status": "inactive",
+    "outbox_events": 6,
+    "target_auth_version": 2
+  },
+  "assertions": {
+    "migration_98_applied_with_zero_source_rows": true,
+    "anonymous_administration_rejected": true,
+    "account_starts_without_request": true,
+    "user_submission_and_exact_replay_work": true,
+    "administrator_filter_returns_only_target": true,
+    "next_pages_use_existing_shell": true,
+    "stale_version_is_rejected": true,
+    "pending_request_can_be_canceled": true,
+    "canceled_request_can_be_resubmitted": true,
+    "administrator_rejection_has_visible_reason": true,
+    "rejected_request_can_be_resubmitted": true,
+    "approval_is_idempotent_and_revokes_sessions": true,
+    "approved_account_loses_access_without_hard_delete": true,
+    "revoked_target_session_is_immediately_invalid": true,
+    "administrator_cannot_approve_own_deletion": true,
+    "audit_and_outbox_are_complete_and_safe": true,
+    "legacy_get_routes_only_redirect": true
+  }
+}

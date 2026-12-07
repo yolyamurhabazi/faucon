@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T15:00:28.1301241Z",
+  "endpoints": {
+    "go_api": "http://172.31.68.38:8081/api/v3/search",
+    "next_bff": "http://127.0.0.1:3000/api/v3/search",
+    "next_page": "http://127.0.0.1:3000/search"
+  },
+  "representative_query": {
+    "query": "de",
+    "total": 12,
+    "groups": [
+      {
+        "type": "courses",
+        "count": 2,
+        "returned": 2
+      },
+      {
+        "type": "research",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "jobs",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "profiles",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "instructors",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "projects",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "startups",
+        "count": 1,
+        "returned": 1
+      },
+      {
+        "type": "products",
+        "count": 4,
+        "returned": 4
+      }
+    ],
+    "direct_status": 200,
+    "bff_status": 200,
+    "identical_public_results": true
+  },
+  "validation": {
+    "type_filter_status": 200,
+    "type_filter_only_requested_group": true,
+    "one_character_status": 422,
+    "unsupported_type_status": 422,
+    "empty_query_status": 200,
+    "empty_query_total": 0
+  },
+  "rendering": {
+    "status": 200,
+    "bytes": 75826,
+    "server_rendered_search": true
+  },
+  "security": {
+    "public_identifiers_only": true,
+    "private_visibility_and_blocking_integration_tests": "passed",
+    "bff_cache_control": "no-store, private"
+  }
+}

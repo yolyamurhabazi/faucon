@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-03T05:36:30.8364963Z",
+  "passed": true,
+  "evidence": {
+    "badge_audits": 3,
+    "badge_public_id": "e9b29bcc-ad66-4e66-a2a8-35cf8dd7e03c",
+    "content_audits": 2,
+    "badge_outbox_events": 3,
+    "migration_version": 102,
+    "created_version": 1,
+    "content_outbox_events": 2,
+    "content_public_id": "e830a445-467a-4403-bb65-985fea8713c4",
+    "updated_version": 2
+  },
+  "assertions": {
+    "migration_102_applied": true,
+    "anonymous_administration_rejected": true,
+    "empty_catalog_and_types_are_available": true,
+    "next_admin_page_preserves_current_design": true,
+    "badge_is_created_and_active": true,
+    "exact_create_replay_is_idempotent": true,
+    "conflicting_replay_is_rejected": true,
+    "filters_are_shareable": true,
+    "native_content_options_are_searchable": true,
+    "content_is_attached_without_reload": true,
+    "exact_attach_replay_and_duplicate_rules_work": true,
+    "detail_resolves_content_in_one_catalog": true,
+    "update_is_versioned_and_replay_safe": true,
+    "stale_version_is_rejected": true,
+    "content_removal_and_replay_are_exact": true,
+    "deletion_and_replay_are_exact": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_safely": true,
+    "api_and_web_are_both_live": true
+  }
+}

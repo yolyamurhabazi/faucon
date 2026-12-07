@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T23:37:32.1273474Z",
+  "target": "http://127.0.0.1:3001",
+  "passed": true,
+  "assertions": {
+    "entry_redirects": [
+      {
+        "request": "/login?redirect=%2Fjobs",
+        "status": 307,
+        "location": "/?auth=login&redirect=%2Fjobs",
+        "expected": "/?auth=login&redirect=%2Fjobs",
+        "passed": true
+      },
+      {
+        "request": "/register",
+        "status": 307,
+        "location": "/?auth=register",
+        "expected": "/?auth=register",
+        "passed": true
+      },
+      {
+        "request": "/forget-password",
+        "status": 307,
+        "location": "/?auth=forgot",
+        "expected": "/?auth=forgot",
+        "passed": true
+      },
+      {
+        "request": "/forgot-password",
+        "status": 307,
+        "location": "/?auth=forgot",
+        "expected": "/?auth=forgot",
+        "passed": true
+      },
+      {
+        "request": "/verification",
+        "status": 307,
+        "location": "/?auth=verification",
+        "expected": "/?auth=verification",
+        "passed": true
+      },
+      {
+        "request": "/login?redirect=https%3A%2F%2Fevil.example%2Fsteal",
+        "status": 307,
+        "location": "/?auth=login",
+        "expected": "/?auth=login",
+        "passed": true
+      }
+    ],
+    "verification_link": {
+      "status": 307,
+      "location": "/?auth=verification&challenge_id=10000000-0000-4000-8000-000000000001&token=safe-test-token",
+      "passed": true
+    },
+    "modal_landing_status": 200,
+    "modal_landing_passed": true,
+    "external_redirect_rejected": true
+  },
+  "notes": [
+    "Authentication entry pages redirect into the single React modal mounted on the public home page.",
+    "Legacy token-only reset links remain on the Laravel fallback until a dedicated compatibility adapter is validated.",
+    "No real email, account, challenge, or production data is created by this proof."
+  ]
+}

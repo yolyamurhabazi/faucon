@@ -1,0 +1,152 @@
+{
+  "_ErrorBoundary-C78hU-W8.js": {
+    "file": "assets/ErrorBoundary-C78hU-W8.js",
+    "name": "ErrorBoundary"
+  },
+  "_Icon-C6g3lAqA.js": {
+    "file": "assets/Icon-C6g3lAqA.js",
+    "name": "Icon",
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js"
+    ]
+  },
+  "_http-8nHEufYF.js": {
+    "file": "assets/http-8nHEufYF.js",
+    "name": "http",
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js"
+    ]
+  },
+  "_messenger-DC6ZtxtJ.css": {
+    "file": "assets/messenger-DC6ZtxtJ.css",
+    "src": "_messenger-DC6ZtxtJ.css"
+  },
+  "_messenger-JrepqFRv.js": {
+    "file": "assets/messenger-JrepqFRv.js",
+    "name": "messenger",
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "_http-8nHEufYF.js",
+      "_Icon-C6g3lAqA.js"
+    ],
+    "css": [
+      "assets/messenger-DC6ZtxtJ.css"
+    ]
+  },
+  "_preload-helper-B6JZccWF.js": {
+    "file": "assets/preload-helper-B6JZccWF.js",
+    "name": "preload-helper"
+  },
+  "resources/js/inertia/app.tsx": {
+    "file": "assets/app-_X2U7-Dt.js",
+    "name": "app",
+    "src": "resources/js/inertia/app.tsx",
+    "isEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "_preload-helper-B6JZccWF.js"
+    ],
+    "dynamicImports": [
+      "resources/js/inertia/pages/FreelanceWorkspace.tsx",
+      "resources/js/inertia/pages/ProfessionalDashboard.tsx",
+      "resources/js/inertia/pages/ProfessionalMessages.tsx",
+      "resources/js/inertia/pages/ProfessionalProjects.tsx",
+      "resources/js/inertia/pages/SocialAnalytics.tsx"
+    ],
+    "css": [
+      "assets/app-D4ujFq4P.css"
+    ]
+  },
+  "resources/js/inertia/pages/FreelanceWorkspace.tsx": {
+    "file": "assets/FreelanceWorkspace-2Atll6ye.js",
+    "name": "FreelanceWorkspace",
+    "src": "resources/js/inertia/pages/FreelanceWorkspace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "resources/js/inertia/app.tsx",
+      "_Icon-C6g3lAqA.js"
+    ]
+  },
+  "resources/js/inertia/pages/ProfessionalDashboard.tsx": {
+    "file": "assets/ProfessionalDashboard-D-h2ZaWy.js",
+    "name": "ProfessionalDashboard",
+    "src": "resources/js/inertia/pages/ProfessionalDashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "resources/js/inertia/app.tsx",
+      "_Icon-C6g3lAqA.js"
+    ]
+  },
+  "resources/js/inertia/pages/ProfessionalMessages.tsx": {
+    "file": "assets/ProfessionalMessages-Bw2ufhU5.js",
+    "name": "ProfessionalMessages",
+    "src": "resources/js/inertia/pages/ProfessionalMessages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "resources/js/inertia/app.tsx",
+      "_messenger-JrepqFRv.js"
+    ]
+  },
+  "resources/js/inertia/pages/ProfessionalProjects.tsx": {
+    "file": "assets/ProfessionalProjects-xH0gWD-r.js",
+    "name": "ProfessionalProjects",
+    "src": "resources/js/inertia/pages/ProfessionalProjects.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "resources/js/inertia/app.tsx",
+      "_Icon-C6g3lAqA.js"
+    ]
+  },
+  "resources/js/inertia/pages/SocialAnalytics.tsx": {
+    "file": "assets/SocialAnalytics-Bg0-rGox.js",
+    "name": "SocialAnalytics",
+    "src": "resources/js/inertia/pages/SocialAnalytics.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "resources/js/inertia/app.tsx",
+      "_Icon-C6g3lAqA.js"
+    ]
+  },
+  "resources/js/messenger/app.ts": {
+    "file": "assets/app-C9X0VLJh.js",
+    "name": "app",
+    "src": "resources/js/messenger/app.ts",
+    "isEntry": true,
+    "imports": [
+      "_preload-helper-B6JZccWF.js"
+    ],
+    "dynamicImports": [
+      "resources/js/messenger/mount.tsx"
+    ]
+  },
+  "resources/js/messenger/mount.tsx": {
+    "file": "assets/mount-DsdhCaX7.js",
+    "name": "mount",
+    "src": "resources/js/messenger/mount.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "_http-8nHEufYF.js",
+      "_messenger-JrepqFRv.js"
+    ]
+  },
+  "resources/js/react-home/app.tsx": {
+    "file": "assets/app-QaDPMASb.js",
+    "name": "app",
+    "src": "resources/js/react-home/app.tsx",
+    "isEntry": true,
+    "imports": [
+      "_ErrorBoundary-C78hU-W8.js",
+      "_http-8nHEufYF.js",
+      "_Icon-C6g3lAqA.js"
+    ],
+    "css": [
+      "assets/app-DlxETEYB.css"
+    ]
+  }
+}

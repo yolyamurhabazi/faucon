@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T17:44:31.2018526Z",
+  "passed": true,
+  "evidence": {
+    "rule_public_id": "46f15eb6-2e30-467d-9a97-586f4f43a71f",
+    "active_source_rows": 0,
+    "audit_events": 3,
+    "migration_version": 99,
+    "address_copies_in_outbox": 0,
+    "private_audit_events": 3,
+    "blocked_address": "203.0.113.77",
+    "outbox_events": 3
+  },
+  "assertions": {
+    "migration_99_applied_with_zero_source_rows": true,
+    "anonymous_administration_rejected": true,
+    "empty_filter_and_client_context_are_safe": true,
+    "create_and_exact_idempotent_replay_work": true,
+    "duplicate_rule_is_rejected": true,
+    "direct_api_is_blocked_by_matching_rule": true,
+    "next_api_and_page_are_blocked_before_render": true,
+    "protected_recovery_route_remains_reachable": true,
+    "country_rule_requires_trusted_provider": true,
+    "update_refreshes_guard_immediately": true,
+    "optimistic_version_conflict_is_enforced": true,
+    "deletion_uses_current_version": true,
+    "audit_and_outbox_are_complete_without_ip_payload": true,
+    "legacy_routes_only_redirect": true
+  }
+}

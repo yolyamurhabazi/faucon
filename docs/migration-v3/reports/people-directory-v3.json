@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T14:37:50.0224355Z",
+  "endpoints": {
+    "api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "catalog": {
+    "instructors_status": 200,
+    "instructors_total": 1,
+    "organizations_status": 200,
+    "organizations_total": 1,
+    "filtered_instructor_total": 1,
+    "global_search_instructor_total": 1
+  },
+  "detail": {
+    "instructor_status": 200,
+    "instructor_public_id": "75476db1-8794-4de5-8a84-230da6fab23f",
+    "instructor_courses": 2,
+    "organization_status": 200,
+    "organization_public_id": "baf7c53c-2a74-4472-baef-6fe962c0c61d",
+    "organization_courses": 0,
+    "private_fields_exposed": []
+  },
+  "rendering": {
+    "instructors_status": 200,
+    "organizations_status": 200,
+    "instructor_profile_status": 200,
+    "organization_profile_status": 200,
+    "instructor_name_present": true,
+    "organization_name_present": true,
+    "broken_image_markup_absent": true
+  },
+  "security": {
+    "private_fields_absent": true,
+    "banned_and_blocked_integration_tests": "passed",
+    "public_identifiers_are_uuid": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T22:40:51.8145389Z",
+  "security": {
+    "anonymous": 401,
+    "non_admin": 403,
+    "administrator": 200,
+    "aggregate_only": true
+  },
+  "dependencies": {
+    "database": "ready",
+    "redis": "ready",
+    "migration": 78,
+    "event_stream_length": 0
+  },
+  "queues": {
+    "exact_database_aggregates": true,
+    "outbox_pending": 70,
+    "outbox_failed": 0,
+    "webhook_failed": 1,
+    "reconciliation_review": 2,
+    "payouts_requested": 0,
+    "expired_idempotency": 16
+  },
+  "interface": {
+    "status": 200,
+    "workspace": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T07:38:19.4000068Z",
+  "passed": true,
+  "evidence": {
+    "private_event_copies": 0,
+    "migration_version": 97,
+    "target_session": "975e0463-3c91-458d-a9a4-3e54f442a163",
+    "outbox_events": 1,
+    "audit_events": 1,
+    "archived_legacy_rows": 19
+  },
+  "assertions": {
+    "migration_97_applied": true,
+    "nineteen_legacy_rows_are_privacy_reduced": true,
+    "anonymous_administration_rejected": true,
+    "native_filters_return_only_active_target": true,
+    "native_history_preserves_expired_sessions": true,
+    "legacy_archive_is_read_only_and_safe": true,
+    "next_page_uses_existing_design": true,
+    "csv_export_is_filtered_and_safe": true,
+    "active_session_is_revoked": true,
+    "exact_replay_is_idempotent": true,
+    "repeated_new_action_is_rejected": true,
+    "administrator_self_lockout_is_rejected": true,
+    "revoked_session_is_immediately_invalid": true,
+    "audit_and_outbox_are_safe": true,
+    "legacy_routes_redirect_without_get_mutation": true
+  }
+}

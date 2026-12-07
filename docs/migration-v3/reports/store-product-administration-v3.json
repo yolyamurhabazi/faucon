@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-15T01:11:47.0769905Z",
+  "passed": true,
+  "evidence": {
+    "unsorted_total": 2,
+    "sorted_totals": [
+      2,
+      2,
+      2
+    ],
+    "outbox_events": 23,
+    "source_faq_rows": 0,
+    "product_public_id": "fe627f4b-4702-49ed-b1bc-4887525471ea",
+    "migration_version": 115,
+    "audits": 11,
+    "sold_product_public_id": "35033c4e-3029-4300-8f20-02c4485c7cf6"
+  },
+  "assertions": {
+    "source_catalog_is_exact_and_empty": true,
+    "migration_115_applied": true,
+    "commission_type_guard_exists": true,
+    "anonymous_administration_rejected": true,
+    "permission_is_required": true,
+    "creation_is_pending_and_bare": true,
+    "duplicate_slug_is_refused": true,
+    "a_commission_is_never_both_kinds": true,
+    "an_incomplete_product_is_never_published": true,
+    "a_foreign_filter_option_is_refused": true,
+    "a_foreign_specification_is_refused": true,
+    "a_sheet_without_media_is_refused": true,
+    "edit_permission_no_longer_requires_delete": true,
+    "the_full_sheet_is_stored": true,
+    "moderation_is_a_single_versioned_write": true,
+    "moderation_replay_is_exact": true,
+    "stale_version_is_rejected": true,
+    "rejection_and_unpublication_keep_their_trace": true,
+    "faq_lifecycle_is_native": true,
+    "a_file_is_archived_never_erased": true,
+    "sorting_never_hides_a_product": true,
+    "in_house_products_have_their_own_permission": true,
+    "auxiliary_reads_are_native": true,
+    "export_is_csv_and_permissioned": true,
+    "next_admin_pages_preserve_current_design": true,
+    "a_sold_product_is_archived_never_erased": true,
+    "an_unsold_product_is_really_deleted": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

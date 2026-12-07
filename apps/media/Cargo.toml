@@ -1,0 +1,23 @@
+[package]
+name = "lms-media"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+publish = false
+description = "Worker Rust du pipeline médias de la plateforme LMS (ADR-002)."
+
+[[bin]]
+name = "media-worker"
+path = "src/main.rs"
+
+[dependencies]
+postgres = "0.19.7"
+image = { version = "0.25.5", default-features = false, features = ["jpeg", "png", "webp"] }
+sha2 = "0.10.8"
+hex = "0.4.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

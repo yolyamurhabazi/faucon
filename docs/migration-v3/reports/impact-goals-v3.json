@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-17T14:32:20.2291236Z",
+  "migration": {
+    "parity": "impact_goal_skills=3|3,impact_goals=1|1,impact_path_steps=5|5,impact_paths=1|1,professional_outcomes=0|0",
+    "idempotent": true
+  },
+  "security": {
+    "anonymous": 401,
+    "missing_csrf": 403,
+    "foreign_goal": 404,
+    "foreign_step": 404,
+    "non_administrator_permission": true
+  },
+  "idempotency": {
+    "replay": 200,
+    "reused": true,
+    "same_goal": true,
+    "divergent": 409
+  },
+  "workflow": {
+    "create": 201,
+    "goal": "9885227c-2ecc-42d2-94e3-b6a53dbb2e8e",
+    "detail": 200,
+    "skills": 2,
+    "initial_path_version": 1,
+    "evidence_options": 1,
+    "step_update": 200,
+    "evidence_linked": true,
+    "progress_increased": true,
+    "outcome": 201,
+    "outcome_declared": true,
+    "regenerated": 200,
+    "regenerated_version": 2,
+    "workspace": 200,
+    "workspace_total": 1
+  },
+  "rendering": {
+    "workspace_page": 200,
+    "detail_page": 200,
+    "workspace_marker": true,
+    "detail_marker": true
+  },
+  "persistence": "1|2|1|4|4"
+}

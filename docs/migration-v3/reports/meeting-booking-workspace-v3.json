@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T10:25:48.3103344Z",
+  "endpoints": {
+    "windows_api": "http://127.0.0.1:8081",
+    "linux_api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "assertions": {
+    "windows_api_requires_session": true,
+    "linux_api_requires_session": true,
+    "windows_linux_contract_equal": true,
+    "bff_preserves_session_boundary": true,
+    "anonymous_error_codes_are_stable": true,
+    "reservation_page_is_native": true,
+    "requests_page_is_native": true,
+    "openapi_reservations_documented": true,
+    "openapi_requests_documented": true,
+    "learner_and_instructor_scoping_tested": true,
+    "third_party_isolation_tested": true,
+    "private_access_fields_excluded_tested": true,
+    "filters_and_pagination_tested": true
+  },
+  "result": "passed"
+}

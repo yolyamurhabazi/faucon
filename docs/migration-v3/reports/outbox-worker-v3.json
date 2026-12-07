@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T22:31:26.6128898Z",
+  "status": "PASS",
+  "database": "lms_v3_test",
+  "transport": "redis-stream-aof",
+  "delivery": {
+    "event_id": "396da6a7-dde0-4172-9dd1-639752b2f75d",
+    "stream": "lms:v3:qa:outbox:396da6a7",
+    "claimed": 1,
+    "published": 1,
+    "attempts": 1,
+    "stream_entries": 1,
+    "event_identity_preserved": true
+  },
+  "security": {
+    "payload_logged": false,
+    "lease_released": true,
+    "database_truth_preserved": true
+  }
+}

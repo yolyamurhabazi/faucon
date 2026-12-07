@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T09:27:23.3585439Z",
+  "endpoints": {
+    "windows_api": "http://127.0.0.1:8081",
+    "linux_api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "category": {
+    "slug": "digital-skills",
+    "title": "Digital Skills",
+    "matching_instructors": 1
+  },
+  "assertions": {
+    "wizard_is_native": true,
+    "four_accessible_steps": true,
+    "categories_are_server_rendered": true,
+    "no_broken_image_placeholder": true,
+    "category_filter_returns_teacher": true,
+    "windows_linux_contract_equal": true,
+    "unknown_category_is_empty": true,
+    "query_input_is_parameterized": true,
+    "active_filters_survive_directory_form": true,
+    "private_fields_absent": true,
+    "real_database_filter_tests": true
+  },
+  "result": "passed"
+}

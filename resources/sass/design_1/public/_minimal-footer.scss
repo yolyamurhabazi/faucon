@@ -1,0 +1,16 @@
+.minimal-platform-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--gray-200);
+  background: var(--white);
+  color: var(--gray-500);
+  text-align: center;
+
+  small {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}

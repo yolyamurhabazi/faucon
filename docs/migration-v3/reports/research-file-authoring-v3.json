@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-14T19:41:32.9572961Z",
+  "endpoints": {
+    "api": "http://localhost:8081",
+    "web": "http://localhost:3000"
+  },
+  "fixture": {
+    "record": "f157ca87-3767-49d2-b94a-d0190ea0d9ca",
+    "file": "ecafefcf-34ce-41be-b601-3289fd810042"
+  },
+  "security": {
+    "anonymous_upload": 403,
+    "spoofed_mime": 422,
+    "unsafe_format": 422,
+    "anonymous_view": 404,
+    "after_delete_view": 404
+  },
+  "upload": {
+    "status": 201,
+    "scan_status": "not_configured",
+    "replay_status": 200,
+    "reused": true,
+    "duplicate_status": 409,
+    "owner_view": 200,
+    "bytes_exact": true,
+    "editor_status": 200,
+    "editor_lists_file": true,
+    "physical_files": 1
+  },
+  "deletion": {
+    "status": 200,
+    "replay_status": 200,
+    "reused": true,
+    "before": "1|2|2",
+    "after": "0|1|3|3"
+  },
+  "tests": "go-integration+next-runtime-passed"
+}

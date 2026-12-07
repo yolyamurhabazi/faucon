@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T13:40:14.0149990Z",
+  "passed": true,
+  "evidence": {
+    "rating_after_publication": 4.5,
+    "migration_version": 113,
+    "count_after_publication": 1,
+    "review_public_id": "da819f51-e9e2-4eeb-8b86-cf79f12d803d",
+    "audits": 3,
+    "rating_after_withdrawal": 0.0,
+    "source_rows": 0,
+    "outbox_events": 3
+  },
+  "assertions": {
+    "source_catalog_is_exact_and_empty": true,
+    "migration_113_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated_with_summary": true,
+    "next_admin_page_preserves_current_design": true,
+    "detail_exposes_the_four_detail_ratings": true,
+    "administration_never_authors_a_review": true,
+    "pending_review_is_absent_from_product_aggregates": true,
+    "publication_refreshes_product_aggregates": true,
+    "moderation_replay_is_exact": true,
+    "conflicting_replay_is_rejected": true,
+    "stale_version_is_rejected": true,
+    "invalid_status_is_rejected": true,
+    "filters_are_native": true,
+    "withdrawal_refreshes_product_aggregates": true,
+    "deletion_and_replay_are_exact": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

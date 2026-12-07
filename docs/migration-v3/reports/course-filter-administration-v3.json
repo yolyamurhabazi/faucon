@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T13:42:15.7494082Z",
+  "passed": true,
+  "evidence": {
+    "created_version": 1,
+    "migration_version": 113,
+    "updated_version": 2,
+    "final_version": 3,
+    "filter_public_id": "829e2367-d966-413a-be37-54963e3e5b44",
+    "outbox_events": 4,
+    "audits": 4
+  },
+  "assertions": {
+    "migration_105_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "invalid_category_is_rejected": true,
+    "filters_detail_and_category_options_are_native": true,
+    "options_are_reordered_and_versioned": true,
+    "stale_version_is_rejected": true,
+    "assigned_options_filter_and_category_are_protected": true,
+    "cleanup_update_and_deletion_are_exact": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

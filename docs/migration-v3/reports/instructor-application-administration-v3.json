@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T19:41:40.7574664Z",
+  "result": "passed",
+  "assertions": {
+    "migration_100_applied": true,
+    "anonymous_is_rejected": true,
+    "permission_is_enforced": true,
+    "filtered_list_is_available_through_next": true,
+    "authorized_detail_contains_no_storage_path": true,
+    "private_file_is_permission_protected_and_streamed": true,
+    "next_page_preserves_existing_shell_and_design": true,
+    "changes_are_versioned_and_notified": true,
+    "change_replay_is_exact": true,
+    "changed_replay_is_rejected": true,
+    "applicant_can_correct_and_resubmit": true,
+    "acceptance_grants_requested_role": true,
+    "acceptance_replay_is_exact": true,
+    "role_change_revokes_old_session": true,
+    "persistent_state_is_authoritative": true,
+    "audit_and_outbox_exclude_private_values": true
+  },
+  "evidence": {
+    "application_public_id": "12e9c3f1-aa5d-4e55-ac07-9a16780e01bb",
+    "state": "accepted|5|teacher|2|0|2",
+    "governance": "2|2|true|true"
+  }
+}

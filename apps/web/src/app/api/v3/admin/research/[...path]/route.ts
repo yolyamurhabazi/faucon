@@ -1,0 +1,2 @@
+import type {NextRequest} from "next/server";import {proxyResearchManagement} from "@/lib/research-management-proxy";interface Context{params:Promise<{path:string[]}>}
+export async function GET(request:NextRequest,context:Context){return proxyResearchManagement(request,"GET",(await context.params).path,true)}export async function POST(request:NextRequest,context:Context){return proxyResearchManagement(request,"POST",(await context.params).path,true)}

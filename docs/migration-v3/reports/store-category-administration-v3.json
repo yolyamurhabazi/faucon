@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T13:40:53.3756768Z",
+  "passed": true,
+  "evidence": {
+    "child_public_id": "a1c885fe-4dab-4a5d-a94b-ab492c77366e",
+    "imported_rows": 2,
+    "root_version": 1,
+    "outbox_events": 5,
+    "migration_version": 113,
+    "root_public_id": "95235dd7-fb58-422e-8802-b9ba14c04436",
+    "updated_version": 2,
+    "audits": 5,
+    "imported_dependency_case": "refused:4",
+    "source_rows": 2
+  },
+  "assertions": {
+    "source_catalog_is_exact": true,
+    "migration_108_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "short_subtitle_is_rejected": true,
+    "missing_icon_is_rejected": true,
+    "duplicate_slug_is_rejected": true,
+    "hierarchy_stays_two_levels": true,
+    "search_detail_and_parent_options_are_native": true,
+    "update_is_versioned_and_replay_safe": true,
+    "stale_version_is_rejected": true,
+    "child_dependency_is_protected": true,
+    "product_dependency_is_protected": true,
+    "imported_dependency_is_protected": true,
+    "deletion_and_replay_are_exact": true,
+    "imported_catalog_is_untouched": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

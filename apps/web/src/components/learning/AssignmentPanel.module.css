@@ -1,0 +1,21 @@
+.panel { margin-top: 24px; }
+.summary, .message, .composer { border: 1px solid #eceff4; background: #fff; box-shadow: 0 10px 30px rgba(37, 43, 66, .04); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fact { min-width: 0; padding: 12px; border-radius: 12px; background: #f7f8fa; }
+.fact strong, .fact span { display: block; overflow-wrap: anywhere; }
+.result { background: rgba(67, 212, 119, .08); color: #243047; }
+.thread { max-width: 760px; }
+.message { max-width: 88%; }
+.learner { margin-left: auto; border-color: rgba(67, 212, 119, .35); background: rgba(67, 212, 119, .06); }
+.instructor { margin-right: auto; }
+.message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.composer { padding: 16px; border-radius: 16px; }
+.composer textarea { min-height: 120px; resize: vertical; }
+.resources { border-top: 1px solid #eceff4; padding-top: 14px; }
+.fileLink { border: 1px solid #e5e9f0; background: #f7f8fa; color: inherit; min-width: 0; }
+.fileLink:hover, .fileLink:focus-visible { border-color: var(--primary, #43d477); text-decoration: none; }
+.upload { border: 1px dashed #cfd6e4; background: #f7f8fa; }
+.upload label { display: flex; align-items: center; cursor: pointer; }
+@media (max-width: 767px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .message { max-width: 96%; } .composer button { min-height: 44px; } }
+@media (max-width: 420px) { .facts { grid-template-columns: 1fr; } }
+@media (prefers-color-scheme: dark) { .summary, .message, .composer { border-color: rgba(255, 255, 255, .1); } }

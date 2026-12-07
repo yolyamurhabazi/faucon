@@ -1,0 +1,431 @@
+// Public Chat Panel Styles
+// Follows the same design pattern as support conversations + chat room bubbles
+
+// Messages area (uses support-conversation-messages as base)
+.pchat-messages-area {
+    .simplebar-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-bottom: 16px;
+    }
+}
+
+// Message Wrapper - chat room style
+.pchat-msg-wrap {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    animation: pchatFadeIn 0.3s ease;
+
+    &--mine {
+        align-self: flex-end;
+        align-items: flex-end;
+    }
+
+    &--theirs {
+        align-self: flex-start;
+        align-items: flex-start;
+    }
+
+    &:hover .pchat-msg__actions {
+        opacity: 1;
+    }
+}
+
+.pchat-msg__layout {
+    align-items: flex-end;
+    display: flex;
+    gap: 8px;
+    max-width: min(82%, 680px);
+
+    .pchat-msg-wrap--mine & { flex-direction: row-reverse; }
+}
+
+.pchat-msg__content { min-width: 0; }
+
+@keyframes pchatFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Message Header (outside bubble, like chat room)
+.pchat-msg__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+
+    .pchat-msg-wrap--mine & {
+        justify-content: flex-end;
+    }
+}
+
+.pchat-msg__sender {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+
+    .dark-mode & {
+        color: #e5e7eb;
+    }
+}
+
+.pchat-msg__time {
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+// Message Bubble (chat room colors)
+.pchat-msg__bubble {
+    padding: 14px 18px;
+    border-radius: 4px 12px 12px 12px;
+    background: #f3f4f6;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+    word-wrap: break-word;
+    color: #374151;
+
+    .pchat-msg-wrap--mine & {
+        background: #e8f4f8;
+        border-radius: 12px 4px 12px 12px;
+    }
+
+    .dark-mode & {
+        background: #252630;
+        color: #e5e7eb;
+    }
+
+    .dark-mode .pchat-msg-wrap--mine & {
+        background: #1a2e3d;
+        color: #e5e7eb;
+    }
+}
+
+// Actions row (below bubble, like chat room)
+.pchat-msg__actions {
+    margin-top: 6px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+
+    .pchat-msg-wrap--mine & {
+        justify-content: flex-end;
+    }
+
+    @media (max-width: 768px) {
+        opacity: 1;
+    }
+}
+
+.pchat-msg__reply-btn {
+    font-size: 12px;
+    color: #6b7280;
+    background: #f0f2f5;
+    border: none;
+    cursor: pointer;
+    min-height: 32px;
+    min-width: 32px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover {
+        color: var(--primary);
+        background: #e4e6eb;
+    }
+
+    .dark-mode & {
+        background: #252630;
+        color: #9ca3af;
+
+        &:hover {
+            color: var(--primary);
+            background: #2d2e36;
+        }
+    }
+}
+
+// Quoted Reply (inside bubble)
+.pchat-msg__quoted {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    border-left: 3px solid var(--primary);
+
+    &-name {
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    &-text {
+        opacity: 0.8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 280px;
+    }
+
+    .dark-mode & {
+        background: rgba(255, 255, 255, 0.08);
+    }
+}
+
+// Empty State
+.public-chat-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    color: var(--gray-500);
+    font-size: 14px;
+    min-height: 200px;
+}
+
+// Reply Bar
+.reply-bar {
+    display: none;
+    padding: 8px 16px;
+    background: var(--gray-100);
+    border-radius: 8px;
+    margin-top: 12px;
+    align-items: center;
+    gap: 8px;
+
+    &.active {
+        display: flex;
+    }
+
+    &__info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    &__text {
+        font-size: 12px;
+        color: var(--gray-500);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--gray-400);
+        padding: 0 4px;
+    }
+
+    .dark-mode & {
+        background: #1a1b21;
+
+        &__text {
+            color: #9ca3af;
+        }
+
+        &__close {
+            color: #6b7280;
+        }
+    }
+}
+
+// ============================================================
+// Public Chat CTA Card (Sidebar)
+// ============================================================
+.public-chat-cta-card {
+    &, & * {
+        transition: all 0.3s ease;
+    }
+
+    text-decoration: none;
+
+    &-box {
+        background-color: var(--white);
+    }
+
+    &-icon-1 {
+        position: relative;
+        &:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            z-index: 1;
+            background-color: var(--primary);
+            border-radius: inherit;
+        }
+    }
+
+    &-icon-2 {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    &-title {
+        color: var(--dark);
+        font-weight: 700;
+    }
+
+    &-subtitle {
+        color: var(--gray-500);
+    }
+
+    &-arrow {
+        color: var(--gray-400);
+    }
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:not(.public-chat-cta-card--no-hover):hover &-box {
+        background-color: var(--primary);
+    }
+
+    &:not(.public-chat-cta-card--no-hover):hover .mask-8-white {
+        background-color: var(--primary);
+    }
+
+    &:not(.public-chat-cta-card--no-hover):hover &-icon-1:before {
+        background-color: var(--white);
+    }
+
+    &:not(.public-chat-cta-card--no-hover):hover &-icon-2 {
+        background-color: var(--white);
+        color: var(--primary);
+    }
+
+    &:not(.public-chat-cta-card--no-hover):hover &-title, 
+    &:not(.public-chat-cta-card--no-hover):hover &-subtitle, 
+    &:not(.public-chat-cta-card--no-hover):hover &-arrow {
+        color: var(--white);
+    }
+
+    .dark-mode & {
+        &-box {
+            background-color: var(--gray-800, #1f2937);
+        }
+        .mask-8-white {
+            background-color: var(--gray-800, #1f2937);
+            border-color: var(--gray-700, #374151);
+        }
+        &-title {
+            color: var(--gray-100, #f3f4f6);
+        }
+        &:not(.public-chat-cta-card--no-hover):hover &-box, 
+        &:not(.public-chat-cta-card--no-hover):hover .mask-8-white {
+            background-color: var(--primary);
+        }
+    }
+}
+
+// ============================================================
+// Online Dot Indicator
+// ============================================================
+.public-chat-online-dot {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    animation: publicChatPulse 2s infinite;
+
+    &--lg {
+        width: 13px;
+        height: 13px;
+        top: 4px;
+        right: 4px;
+    }
+
+    &--float {
+        bottom: auto;
+        top: 2px;
+        right: 2px;
+    }
+}
+
+@keyframes publicChatPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+    70%  { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+// ============================================================
+// Float CTA – Shared base (fixed on screen)
+// ============================================================
+.public-chat-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9998;
+
+    [dir="rtl"] & {
+        right: auto;
+        left: 28px;
+    }
+
+
+
+    // ---- Style 2: Circle + button ----
+    &--style2 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        .public-chat-float__circle {
+            display: block;
+            position: relative;
+            text-decoration: none;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--gray-100);
+            padding: 4px;
+
+            &:hover {
+                transform: scale(1.08);
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            }
+        }
+
+        .public-chat-float__btn {
+            margin-top: 10px;
+            border-radius: 32px !important;
+            padding: 12px 24px;
+            font-size: 12px;
+            box-shadow: -10px 10px 24px 0px #00000012;
+            font-weight: 400;
+            white-space: nowrap;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+
+            &:hover {
+                transform: translateY(-2px);
+                text-decoration: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T13:56:35.0858084Z",
+  "windows_supervisor": {
+    "process_id": 23160,
+    "running": true
+  },
+  "health_before": {
+    "schema_version": 1,
+    "checked_at": "2026-10-06T13:56:26.912287422Z",
+    "healthy": true,
+    "run_id": "94db81e5-d924-4edd-ad25-479a161eba79",
+    "capture_worker": "capture:DESKTOP-PSQ76CT:3298",
+    "capture_status": "healthy",
+    "capture_heartbeat_at": "2026-10-06T13:56:26.471274Z",
+    "capture_heartbeat_age_seconds": 0,
+    "last_apply_success_at": "2026-10-06T13:56:25.447134Z",
+    "checkpoint_file": "binlog.000095",
+    "checkpoint_position": 822,
+    "checkpoint_updated_at": "2026-10-06T15:47:46.723868+02:00",
+    "backlog_events": 0,
+    "backlog_transactions": 0,
+    "oldest_backlog_age_seconds": 0,
+    "open_apply_failures": 0,
+    "unreviewed_schema_events": 0,
+    "reasons": null
+  },
+  "health_after": {
+    "schema_version": 1,
+    "checked_at": "2026-10-06T13:56:35.032477719Z",
+    "healthy": true,
+    "run_id": "94db81e5-d924-4edd-ad25-479a161eba79",
+    "capture_worker": "capture:DESKTOP-PSQ76CT:3298",
+    "capture_status": "healthy",
+    "capture_heartbeat_at": "2026-10-06T13:56:29.748673Z",
+    "capture_heartbeat_age_seconds": 5,
+    "last_apply_success_at": "2026-10-06T13:56:33.513042Z",
+    "checkpoint_file": "binlog.000095",
+    "checkpoint_position": 1486,
+    "checkpoint_updated_at": "2026-10-06T15:56:29.741097+02:00",
+    "backlog_events": 0,
+    "backlog_transactions": 0,
+    "oldest_backlog_age_seconds": 0,
+    "open_apply_failures": 0,
+    "unreviewed_schema_events": 0,
+    "reasons": null
+  },
+  "reversible_probe": {
+    "table": "settings",
+    "source_key": 1,
+    "captured_applied_transactions": "2|2|2",
+    "total_counts_before": "6|6|6",
+    "total_counts_after": "8|8|8",
+    "source_value": "1786648548",
+    "target_value": "1786648548",
+    "restored_equal": true
+  },
+  "checkpoint_before": "binlog.000095|822|6",
+  "checkpoint_after": "binlog.000095|1486|8"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-22T06:48:25.5212425Z",
+  "passed": true,
+  "runtimes": {
+    "linux_api": "http://172.31.68.38:8081",
+    "next": "http://127.0.0.1:3000",
+    "windows_api": "http://127.0.0.1:8081"
+  },
+  "evidence": {
+    "public_id": "55702711-1e2f-4728-91de-484e7bc18849",
+    "private_event_copies": 0,
+    "database_rows": 1,
+    "outbox_events": 1,
+    "migration_version": 80,
+    "request_id": "f220b0c4-ec2b-424d-b014-8f2e48a0427f"
+  },
+  "assertions": {
+    "windows_api_settings": true,
+    "linux_api_settings": true,
+    "settings_contract_equal": true,
+    "next_page_native": true,
+    "next_proxy_created": true,
+    "linux_replay_idempotent": true,
+    "conflicting_replay_rejected": true,
+    "cross_origin_rejected": true,
+    "one_database_message": true,
+    "one_safe_outbox_event": true,
+    "database_migration_80": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T07:01:53.5707057Z",
+  "passed": true,
+  "evidence": {
+    "updated_version": 2,
+    "audit_events": 4,
+    "created_version": 1,
+    "private_event_copies": 0,
+    "outbox_events": 4,
+    "migration_version": 96,
+    "group_public_id": "c0a059f0-6ba7-4d27-a8e9-99515ff69c32",
+    "quota_version": 3
+  },
+  "assertions": {
+    "migration_96_applied": true,
+    "anonymous_administration_rejected": true,
+    "member_options_are_authorized_and_safe": true,
+    "group_is_created_with_members_and_commission": true,
+    "exact_create_replay_is_idempotent": true,
+    "filtered_list_and_detail_are_native": true,
+    "next_admin_page_is_native": true,
+    "update_replaces_members_and_commissions": true,
+    "exact_update_replay_is_idempotent": true,
+    "stale_version_is_rejected": true,
+    "quotas_are_versioned_and_complete": true,
+    "exact_quota_replay_is_idempotent": true,
+    "delete_and_replay_are_idempotent": true,
+    "audit_and_safe_outbox_are_recorded": true,
+    "legacy_group_routes_redirect_to_next": true
+  }
+}

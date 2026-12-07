@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T13:40:27.8220849Z",
+  "passed": true,
+  "evidence": {
+    "migration_version": 113,
+    "source_rows": 0,
+    "source_tables": 8,
+    "final_version": 3,
+    "created_version": 1,
+    "updated_version": 2,
+    "audits": 4,
+    "outbox_events": 4,
+    "specification_public_id": "607af737-ee31-4dc6-8f7b-90b600e53e60"
+  },
+  "assertions": {
+    "source_catalog_is_exact_and_empty": true,
+    "migration_112_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "structural_rejections_are_exhaustive": true,
+    "creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "search_category_and_type_filters_are_native": true,
+    "values_and_categories_are_replaced_and_versioned": true,
+    "stale_version_is_rejected": true,
+    "foreign_value_is_rejected": true,
+    "used_value_specification_and_category_are_protected": true,
+    "input_type_switch_is_refused_while_used": true,
+    "switch_to_textarea_drops_values_once_free": true,
+    "deletion_and_replay_are_exact": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

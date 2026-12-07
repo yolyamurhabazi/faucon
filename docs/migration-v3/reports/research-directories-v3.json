@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-22T07:04:43.5243331Z",
+  "passed": true,
+  "runtimes": {
+    "next": "http://127.0.0.1:3000",
+    "linux_api": "http://172.31.68.38:8081",
+    "windows_api": "http://127.0.0.1:8081"
+  },
+  "evidence": {
+    "subject_slug": "qa-research-7f918f0668",
+    "author_public_id": "047098d0-aac8-4dea-8cf3-021a7141af3d",
+    "public_record_id": "f924a703-b9f3-46b4-8a63-fd610bdad19c"
+  },
+  "assertions": {
+    "windows_author_public": true,
+    "linux_author_public": true,
+    "runtime_contract_equal": true,
+    "private_author_hidden": true,
+    "exact_orcid_filter": true,
+    "author_page_native": true,
+    "subject_page_native": true
+  }
+}

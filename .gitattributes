@@ -1,0 +1,15 @@
+* text=auto
+*.css linguist-vendored
+*.scss linguist-vendored
+*.js linguist-vendored
+CHANGELOG.md export-ignore
+/.codex/ export-ignore
+/.codex-tmp/ export-ignore
+/design-qa/ export-ignore
+/design-qa.md export-ignore
+/design-qa-*.png export-ignore
+/output/ export-ignore
+/app/logs/ export-ignore
+/storage/faucon-tech-preview.png export-ignore
+/.phpunit.result.cache export-ignore
+/phpunit.xml.bak export-ignore

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-05T10:41:46.6206700Z",
+  "result": "passed",
+  "assertions": {
+    "migration_90_applied": true,
+    "native_api_and_next_are_reachable": true,
+    "anonymous_access_is_rejected": true,
+    "verified_workspace_is_private_and_available": true,
+    "existing_theme_shell_is_preserved": true,
+    "packages_do_not_invent_source_data": true,
+    "malformed_category_is_rejected_atomically": true,
+    "csrf_is_required": true,
+    "draft_is_saved_through_next_bff": true,
+    "draft_replay_is_idempotent": true,
+    "changed_replay_is_rejected": true,
+    "identity_document_is_private_and_validated": true,
+    "upload_replay_does_not_duplicate_file": true,
+    "account_isolation_is_enforced": true,
+    "submission_and_replay_are_safe": true,
+    "pending_application_is_locked": true,
+    "database_state_is_complete": true,
+    "audit_and_outbox_exclude_private_values": true,
+    "response_excludes_storage_details": true,
+    "private_file_path_is_scoped": true,
+    "openapi_and_authorization_are_current": true,
+    "go_integration_tests_pass": true
+  },
+  "evidence": {
+    "application_public_id": "0a1ecfbf-b601-4db8-a7f1-b1ae5b973dae",
+    "file_public_id": "a579cbd3-ec68-4c23-aac7-d79b0139cdd5",
+    "persistence": "pending|1|1|not_configured",
+    "audit_and_outbox": "3|3|true|true",
+    "physical_files": 1,
+    "storage_path": "0a1ecfbf-b601-4db8-a7f1-b1ae5b973dae/a579cbd3-ec68-4c23-aac7-d79b0139cdd5.pdf"
+  }
+}

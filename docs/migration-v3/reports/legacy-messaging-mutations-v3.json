@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T08:11:36.8438067Z",
+  "passed": true,
+  "authority": {
+    "ui": "nextjs",
+    "writes": "go",
+    "data": "postgresql",
+    "dual_write": false,
+    "laravel": "retired_for_these_routes"
+  },
+  "routes": [
+    "POST /panel/professional/messages/read-all",
+    "POST /panel/professional/messages/{publicId}/read",
+    "PATCH /panel/professional/messages/{publicId}/preferences",
+    "POST /panel/professional/messages/{publicId}",
+    "POST /panel/professional/messages/start/username/{username}",
+    "POST /panel/professional/messages/start/{legacyId}"
+  ],
+  "assertions": {
+    "missing_csrf_is_rejected": true,
+    "start_by_username_reuses_conversation": true,
+    "start_by_legacy_id_reuses_conversation": true,
+    "start_preserves_legacy_contract": true,
+    "multipart_send_is_created": true,
+    "legacy_reply_id_is_resolved": true,
+    "send_preserves_legacy_contract": true,
+    "idempotent_replay_reuses_message": true,
+    "replay_preserves_original_body": true,
+    "preferences_apply": true,
+    "preferences_restore": true,
+    "read_and_read_all_succeed": true,
+    "single_database_write": true,
+    "audit_and_outbox_are_recorded": true,
+    "private_responses_disable_caching": true
+  },
+  "evidence": {
+    "statuses": {
+      "missing_csrf": 403,
+      "start_username": 200,
+      "start_legacy": 200,
+      "send": 201,
+      "replay": 200,
+      "preferences": 200,
+      "restore": 200,
+      "read": 200,
+      "read_all": 200
+    },
+    "message_public_id": "8bb3ca18-742d-4783-abb6-77a9327fc42d",
+    "database_messages": 1,
+    "outbox_events": 1,
+    "audit_events": 1
+  }
+}

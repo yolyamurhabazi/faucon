@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T20:25:17.3588474Z",
+  "passed": true,
+  "evidence": {
+    "source_products": 4,
+    "migration_version": 113,
+    "refunded_sales_minor": 900,
+    "reference_aggregates": "4000|1500|2500|900|2|2|1|1|1|1|2",
+    "journal_before": "59|87",
+    "net_sales_minor": 4000,
+    "journal_after": "59|87",
+    "seller_public_id": "92316d90-2008-4729-867c-4f40962747fe",
+    "source_sales": 2,
+    "pending_deliveries": 1
+  },
+  "assertions": {
+    "source_catalog_is_exact": true,
+    "migration_113_applied": true,
+    "anonymous_administration_rejected": true,
+    "permission_is_required": true,
+    "native_catalog_is_paginated_with_summary": true,
+    "next_admin_page_preserves_current_design": true,
+    "product_counts_match_the_reference": true,
+    "net_sales_exclude_refunds": true,
+    "sales_split_by_product_type_is_exact": true,
+    "pending_deliveries_are_counted": true,
+    "currency_and_dates_come_from_the_ledger": true,
+    "roles_and_groups_are_exposed": true,
+    "an_account_without_product_is_never_a_seller": true,
+    "summary_covers_the_whole_store": true,
+    "filters_retain_then_exclude": true,
+    "filter_options_only_offer_what_a_seller_carries": true,
+    "invalid_filters_are_rejected": true,
+    "the_slice_exposes_no_write": true,
+    "reading_writes_nothing": true,
+    "legacy_route_redirects_permanently": true,
+    "api_and_web_are_both_live": true
+  }
+}

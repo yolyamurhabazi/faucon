@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-14T21:08:37.9098847Z",
+  "fixture": {
+    "record": "dfb591df-65df-43e8-bdda-4c4b095155ee",
+    "comment": "e80c3611-2d00-4fc1-94f5-df8d1027e120",
+    "report": "217aeb2c-cb08-4c33-9500-3776e1e6eb6a"
+  },
+  "security": {
+    "anonymous": 403,
+    "reader_admin": 403,
+    "duplicate": 409,
+    "second_terminal_decision": 409,
+    "audit_detail_leaks": "0"
+  },
+  "idempotency": {
+    "report_replay": 200,
+    "report_reused": true,
+    "decision": 200,
+    "decision_replay": 200,
+    "decision_reused": true
+  },
+  "moderation": {
+    "queue": 200,
+    "queue_total": 2,
+    "highest_risk": 120,
+    "admin_page": 200,
+    "admin_page_content": true,
+    "resolved": 200,
+    "resolved_total": 1,
+    "public_comment_count": 0
+  },
+  "persistence": "2|1|1|3|3|0"
+}

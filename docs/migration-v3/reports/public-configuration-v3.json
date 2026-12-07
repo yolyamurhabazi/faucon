@@ -1,0 +1,27 @@
+﻿{
+    "schema_version":  1,
+    "generated_at":  "2026-10-31T18:22:05.2055735Z",
+    "result":  "passed",
+    "assertions":  {
+                       "migration_92_applied":  true,
+                       "source_rows_are_reconciled_exactly":  true,
+                       "import_is_idempotent":  true,
+                       "public_configuration_is_available":  true,
+                       "source_brand_is_preserved":  true,
+                       "source_theme_is_preserved":  true,
+                       "home_landing_is_linked":  true,
+                       "public_boolean_features_are_projected":  true,
+                       "private_settings_never_leave_the_api":  true,
+                       "unsafe_or_unneeded_contact_data_is_not_exposed":  true,
+                       "next_shell_consumes_brand_and_css_variables":  true,
+                       "openapi_declares_public_access":  true,
+                       "go_configuration_tests_pass":  true
+                   },
+    "evidence":  {
+                     "database_counts":  "10|10|2|2|2|1",
+                     "brand":  "FAUCON TECH",
+                     "theme":  "Default Theme",
+                     "home_landing":  "faucon-tech-home",
+                     "public_feature_count":  36
+                 }
+}

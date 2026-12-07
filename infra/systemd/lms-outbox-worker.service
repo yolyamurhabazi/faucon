@@ -1,0 +1,26 @@
+[Unit]
+Description=LMS v3 transactional outbox publisher
+Documentation=file:///opt/lms/docs/migration-v3/README.md
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lms
+Group=lms
+WorkingDirectory=/opt/lms
+EnvironmentFile=/etc/lms/lms-platform.env
+ExecStart=/opt/lms/bin/lms-outbox-worker -batch 100 -interval 1s -lease 2m -max-attempts 12 -stream lms:v3:events -stream-max-length 100000
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+KillMode=control-group
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/lms /var/log/lms
+
+[Install]
+WantedBy=multi-user.target

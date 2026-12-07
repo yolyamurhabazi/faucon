@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-02T18:07:27.3182465Z",
+  "passed": true,
+  "evidence": {
+    "outbox_events": 1,
+    "group_public_id": "f9af40af-e54c-4c0d-b18e-6b81a50a704a",
+    "created_public_id": "69d4faa8-25c2-4a7e-9fe7-83ba9fa52ab9",
+    "private_event_copies": 0,
+    "audit_events": 1
+  },
+  "assertions": {
+    "anonymous_creation_is_rejected": true,
+    "provisioning_options_are_authorized": true,
+    "next_creation_workspace_is_native": true,
+    "account_is_created_without_secret_echo": true,
+    "exact_replay_is_idempotent": true,
+    "conflicting_replay_is_rejected": true,
+    "duplicate_contact_is_rejected": true,
+    "inactive_or_missing_group_is_rejected": true,
+    "provisioned_credentials_can_authenticate": true,
+    "filtered_csv_export_is_private_and_safe": true,
+    "related_identity_records_are_atomic": true,
+    "audit_and_safe_outbox_are_recorded": true,
+    "legacy_create_redirects_to_next": true,
+    "legacy_exports_redirect_to_native_csv": true
+  }
+}

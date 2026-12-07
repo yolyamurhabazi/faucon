@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-10-22T13:32:08+02:00",
+  "runtime": "Ubuntu WSL",
+  "database": "lms_v3_test",
+  "database_migration": 81,
+  "command": "go test ./internal/contact ./internal/authorization ./cmd/api ./cmd/email-worker -count=1",
+  "assertions": {
+    "test_database_migrated_to_81": true,
+    "contact_integration_tests_passed": true,
+    "authorization_parity_tests_passed": true,
+    "api_package_compiles": true,
+    "email_worker_package_compiles": true
+  },
+  "result": "passed"
+}

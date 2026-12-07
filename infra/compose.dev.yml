@@ -1,0 +1,50 @@
+name: lms-v3-development
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${LMS_POSTGRES_DATABASE:-lms_v3}
+      POSTGRES_USER: ${LMS_POSTGRES_USER:-lms}
+      POSTGRES_PASSWORD: ${LMS_POSTGRES_PASSWORD:-lms_local_only_change_me}
+    ports:
+      - "127.0.0.1:${LMS_POSTGRES_PORT:-54320}:5432"
+    volumes:
+      - lms_v3_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LMS_POSTGRES_USER:-lms} -d ${LMS_POSTGRES_DATABASE:-lms_v3}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - lms_v3_private
+
+  redis:
+    image: redis:8-alpine
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${LMS_REDIS_PASSWORD:-lms_redis_local_only_change_me}
+    ports:
+      - "127.0.0.1:${LMS_REDIS_PORT:-63790}:6379"
+    volumes:
+      - lms_v3_redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a '${LMS_REDIS_PASSWORD:-lms_redis_local_only_change_me}' ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks:
+      - lms_v3_private
+
+networks:
+  lms_v3_private:
+    driver: bridge
+
+volumes:
+  lms_v3_postgres_data:
+  lms_v3_redis_data:

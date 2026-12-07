@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T14:35:12.4473421Z",
+  "assertions": {
+    "migration_version_86": true,
+    "windows_and_linux_require_session": true,
+    "pending_capabilities_are_safe": true,
+    "csrf_required_for_access": true,
+    "access_configured": true,
+    "access_replay_idempotent": true,
+    "divergent_access_replay_rejected": true,
+    "both_participants_receive_access": true,
+    "outsider_cannot_discover_booking": true,
+    "lists_never_expose_secret": true,
+    "windows_linux_contract_equal": true,
+    "native_page_has_lifecycle_actions": true,
+    "csrf_required_for_finish": true,
+    "finish_and_replay_are_idempotent": true,
+    "invalid_second_finish_rejected": true,
+    "access_revoked_after_finish": true,
+    "encrypted_persistence_and_actor": true,
+    "lifecycle_is_audited": true,
+    "openapi_five_operations": true,
+    "repository_security_tests": true
+  },
+  "evidence": {
+    "booking_public_id": "6b922c50-0892-4c59-bd60-160a592db2a5",
+    "persistence": "finished|true|true|true|true",
+    "audit": "1|2|1|2",
+    "secret_leaks": 0
+  },
+  "result": "passed"
+}

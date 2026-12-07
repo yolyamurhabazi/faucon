@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T21:02:40.2167188Z",
+  "passed": true,
+  "evidence": {
+    "audits": 5,
+    "price_minor": 10000,
+    "source_rows": 0,
+    "discounted_price_minor": 7500,
+    "usage_count_after_redemption": 1,
+    "discount_public_id": "38674c2b-b578-429f-9276-0d3307547887",
+    "outbox_events": 6,
+    "migration_version": 114
+  },
+  "assertions": {
+    "source_catalog_is_exact_and_empty": true,
+    "migration_114_applied": true,
+    "overlap_invariant_is_declarative": true,
+    "anonymous_administration_rejected": true,
+    "permission_is_required": true,
+    "creation_computes_the_price_in_minor_units": true,
+    "overlapping_active_discount_is_refused_on_create": true,
+    "inactive_discount_may_overlap": true,
+    "overlapping_active_discount_is_refused_on_update": true,
+    "a_moved_window_becomes_activable": true,
+    "create_permission_no_longer_grants_edit_or_delete": true,
+    "replay_is_exact_and_conflict_is_refused": true,
+    "stale_version_is_rejected": true,
+    "invalid_percent_and_window_are_rejected": true,
+    "a_date_without_timezone_is_rejected": true,
+    "unknown_product_is_rejected": true,
+    "usage_cap_counts_unrefunded_sales": true,
+    "a_consumed_discount_is_never_deleted": true,
+    "deletion_and_replay_are_exact": true,
+    "filters_sorting_and_summary_are_native": true,
+    "product_options_flag_an_active_discount": true,
+    "next_admin_page_preserves_current_design": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

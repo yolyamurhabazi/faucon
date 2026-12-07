@@ -1,0 +1,20 @@
+.workspace { min-width: 0; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) 190px auto; gap: 10px; }
+.filters > div > span { position: absolute; inset-inline-start: 13px; top: 50%; transform: translateY(-50%); z-index: 1; }
+.filters input { padding-inline-start: 42px; }
+.columns { display: grid; grid-template-columns: minmax(230px, 34%) minmax(0, 1fr); gap: 16px; align-items: start; }
+.list, .detail { border: 1px solid #edf0f4; }
+.listItem { width: 100%; padding: 13px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: start; transition: background-color .18s ease, box-shadow .18s ease; }
+.listItem + .listItem { margin-top: 6px; }
+.listItem:hover, .listItem:focus-visible, .active { background: rgba(1, 112, 255, .08); box-shadow: inset 3px 0 0 var(--primary); }
+.messages { max-height: 430px; overflow-y: auto; }
+.message { width: min(90%, 640px); background: #f7f8fa; }
+.instructor { margin-left: auto; background: rgba(1, 112, 255, .07); }
+.message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.gradeForm { border-top: 1px solid #edf0f4; }
+.gradeFields { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; }
+.gradeFields textarea { resize: vertical; }
+.answerCard { border: 1px solid #edf0f4; }
+.writtenAnswer { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+@media (max-width: 767px) { .filters, .columns, .gradeFields { grid-template-columns: 1fr; } .detail { min-height: 260px; } .message { width: 96%; } }
+@media (prefers-color-scheme: dark) { .list, .detail, .gradeForm, .answerCard { border-color: rgba(255, 255, 255, .1); } }

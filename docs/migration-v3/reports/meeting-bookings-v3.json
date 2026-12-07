@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T10:25:35.6495786Z",
+  "migration": {
+    "version": 84,
+    "source_bookings": 0,
+    "target_bookings": 0
+  },
+  "assertions": {
+    "migration_84_applied": true,
+    "source_count_observed": true,
+    "target_count_reconciled": true,
+    "reconciliation_check_passed": true,
+    "plaintext_access_columns_absent": true,
+    "encrypted_access_columns_present": true,
+    "non_empty_import_fixture_tested": true,
+    "money_minor_units_tested": true,
+    "access_encryption_and_tamper_detection_tested": true,
+    "unchanged_access_is_not_reencrypted": true,
+    "stale_cleanup_tested": true
+  },
+  "result": "passed"
+}

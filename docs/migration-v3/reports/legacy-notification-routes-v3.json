@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T06:16:50.3218285Z",
+  "routes": {
+    "read": "/panel/notifications/{id}/saveStatus",
+    "read_all": "/panel/notifications/mark-all-as-read",
+    "authority": "nextjs_to_go_to_postgresql",
+    "laravel_runtime_dependency": false
+  },
+  "security": {
+    "direct_navigation": 403,
+    "missing_csrf_cookie": 403,
+    "foreign_origin": 403,
+    "foreign_notification": 404,
+    "bare_legacy_api_identifier": 404
+  },
+  "workflow": {
+    "initial_unread": 2,
+    "read": 200,
+    "read_body": "[]",
+    "read_adapter": "notifications-v1",
+    "replay": 200,
+    "mark_all": 200,
+    "mark_all_code": 200,
+    "final_unread": 0
+  },
+  "persistence": {
+    "read": "1|1",
+    "replay_receipts": "1",
+    "final": "2|2"
+  },
+  "cache_control": {
+    "read": "no-store, private",
+    "read_all": "no-store, private"
+  }
+}

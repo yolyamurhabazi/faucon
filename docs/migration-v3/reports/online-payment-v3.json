@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-18T05:57:53.3028408Z",
+  "security": {
+    "anonymous_availability": 401,
+    "missing_csrf": 403,
+    "invalid_signature": 401,
+    "mismatched_amount": 409,
+    "failed_event_replay": 409,
+    "divergent_event_replay": 409
+  },
+  "interface": {
+    "provider_enabled": true,
+    "provider": "qa_hosted",
+    "checkout_page": 200,
+    "online_action_visible": true
+  },
+  "idempotency": {
+    "initiation_same_attempt": true,
+    "capture_reused": true
+  },
+  "authority": {
+    "return_page_status": 200,
+    "before_webhook": "processing|redirected|0",
+    "browser_return_did_not_capture": true
+  },
+  "result": {
+    "capture_status": 200,
+    "final_order_status": "paid",
+    "persistence": "paid|captured|1|2|1|1|1|1|2|18900|18900|provider_clearing",
+    "atomic_once": true
+  }
+}

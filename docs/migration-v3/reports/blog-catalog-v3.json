@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T21:48:11.5014189Z",
+  "endpoints": {
+    "api": "http://172.31.68.38:8081",
+    "web": "http://127.0.0.1:3000"
+  },
+  "catalog": {
+    "status": 200,
+    "total": 2,
+    "filtered_status": 200,
+    "filtered_total": 2,
+    "ordered_slugs": [
+      "innovation-preuve136fd9bd67",
+      "suite-preuve136fd9bd67"
+    ]
+  },
+  "detail": {
+    "status": 200,
+    "by_public_id_status": 200,
+    "public_id": "6b4dca2e-fec0-407f-a2b5-5cd021c9c07d",
+    "slug": "innovation-preuve136fd9bd67",
+    "related_posts": 1,
+    "draft_status": 404,
+    "category_posts": 2,
+    "private_fields_exposed": []
+  },
+  "discovery": {
+    "status": 200,
+    "blog_results": 2,
+    "canonical_path": "/blog/innovation-preuve136fd9bd67"
+  },
+  "rendering": {
+    "catalog_status": 200,
+    "detail_status": 200,
+    "catalog_title_present": true,
+    "detail_title_present": true,
+    "related_title_present": true,
+    "raw_script_not_rendered": true,
+    "empty_image_absent": true
+  },
+  "security": {
+    "pending_article_hidden": true,
+    "private_fields_absent": true,
+    "public_identifier_is_uuid": true,
+    "visibility_blocking_and_discovery_tests": "passed"
+  }
+}

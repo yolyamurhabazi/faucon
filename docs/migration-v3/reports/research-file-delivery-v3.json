@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-11T09:37:00.0704463Z",
+  "endpoints": {
+    "api": "http://localhost:8081",
+    "web": "http://localhost:3000"
+  },
+  "fixture": {
+    "record": "0a10a189-85b6-48d1-b70c-1155c2c95e03",
+    "public_file": "b4967e8e-5c38-46af-939c-606d3d8ea83f",
+    "title": "QA Livraison documentaire 0a10a189"
+  },
+  "delivery": {
+    "api_view_status": 200,
+    "api_view_bytes": 55,
+    "api_view_exact": true,
+    "api_view_inline": true,
+    "api_download_status": 200,
+    "api_download_attachment": true,
+    "replay_status": 200,
+    "next_range_status": 206,
+    "next_range": "bytes 0-7/55",
+    "next_range_exact": true,
+    "cache_control": "no-store, private",
+    "nosniff": "nosniff",
+    "csp": "sandbox; default-src 'none'"
+  },
+  "security": {
+    "anonymous_authenticated_status": 404,
+    "verified_authenticated_status": 200,
+    "private_status": 404,
+    "infected_status": 404,
+    "embargo_status": 404,
+    "blocked_status": 404,
+    "bad_file_status": 404,
+    "bad_disposition_status": 404
+  },
+  "rendering": {
+    "detail_status": 200,
+    "public_link": true,
+    "private_hidden": true,
+    "infected_hidden": true,
+    "embargo_hidden": true,
+    "authenticated_hidden": true
+  },
+  "persistence": "1|2|1|4",
+  "tests": "go-test-linux+go-vet+next-quality+runtime-passed"
+}

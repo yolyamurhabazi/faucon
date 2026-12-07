@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-17T13:04:35.6710280Z",
+  "migration": {
+    "parity": "2|2",
+    "idempotent": true
+  },
+  "security": {
+    "anonymous": 401,
+    "missing_csrf": 403,
+    "foreign_notification": 404,
+    "foreign_content_leaks": false
+  },
+  "workflow": {
+    "initial_list": 200,
+    "initial_total": 2,
+    "initial_unread": 2,
+    "read": 200,
+    "unread_after_read": 1,
+    "read_all": 200,
+    "dismiss": 200,
+    "final_total": 1,
+    "final_unread": 0
+  },
+  "rendering": {
+    "page": 200,
+    "native_workspace": true,
+    "first_title": true
+  },
+  "persistence": "2|2|1"
+}

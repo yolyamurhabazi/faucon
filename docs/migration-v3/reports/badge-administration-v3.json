@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-03T05:21:15.0541764Z",
+  "passed": true,
+  "evidence": {
+    "outbox_events": 3,
+    "award_public_id": "867f2599-04dc-446b-afa8-ed3aad00b88b",
+    "created_version": 1,
+    "award_outbox_events": 2,
+    "audit_events": 3,
+    "updated_version": 2,
+    "award_audit_events": 2,
+    "migration_version": 101,
+    "badge_public_id": "b454c565-b4d7-4831-b4b8-efdea69af73b",
+    "award_notifications": 1
+  },
+  "assertions": {
+    "migration_101_applied": true,
+    "anonymous_administration_rejected": true,
+    "empty_catalog_and_types_are_available": true,
+    "next_admin_page_preserves_current_design": true,
+    "badge_is_created_with_explicit_threshold": true,
+    "exact_create_replay_is_idempotent": true,
+    "conflicting_replay_is_rejected": true,
+    "filters_are_shareable": true,
+    "update_is_versioned": true,
+    "exact_update_replay_is_idempotent": true,
+    "stale_version_is_rejected": true,
+    "account_badge_options_are_scoped": true,
+    "badge_is_awarded_without_reload": true,
+    "exact_award_replay_is_idempotent": true,
+    "duplicate_award_is_rejected": true,
+    "assigned_and_available_lists_refresh": true,
+    "awarded_badge_cannot_be_deleted": true,
+    "badge_revocation_and_replay_are_exact": true,
+    "deletion_and_replay_are_exact": true,
+    "audit_and_safe_outbox_are_recorded": true,
+    "account_badge_governance_is_complete": true,
+    "legacy_badges_redirect_to_next": true,
+    "api_and_web_are_both_live": true
+  }
+}

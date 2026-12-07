@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-18T19:33:03.3066535Z",
+  "security": {
+    "anonymous": 401,
+    "missing_csrf": 403,
+    "duplicate_statement_line": 422,
+    "immutable_sql_update": true
+  },
+  "idempotency": {
+    "replay_status": 201,
+    "same_snapshot": true,
+    "duplicate_statement_reference": 409
+  },
+  "interface": {
+    "list_status": 200,
+    "exact_filtered_result": true,
+    "detail_status": 200,
+    "page_status": 200,
+    "workspace_visible": true
+  },
+  "result": {
+    "status": "review_required",
+    "line_results": [
+      "amount_mismatch",
+      "currency_mismatch",
+      "matched",
+      "missing_internal",
+      "missing_provider"
+    ],
+    "all_explanations": true,
+    "persistence": "review_required|4|4|1|4|851|700|5|amount_mismatch:1,currency_mismatch:1,matched:1,missing_internal:1,missing_provider:1",
+    "immutable_audit": "1|1|0|0"
+  }
+}

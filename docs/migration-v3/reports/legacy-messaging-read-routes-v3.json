@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T08:07:55.4344799Z",
+  "passed": true,
+  "authority": {
+    "ui": "nextjs",
+    "api": "go",
+    "data": "postgresql",
+    "laravel": "retired_for_these_routes"
+  },
+  "routes": [
+    "/panel/professional/messages/data",
+    "/panel/professional/messages/unread-count",
+    "/panel/professional/messages/recipients",
+    "/panel/professional/messages/{publicId}/data",
+    "/panel/professional/messages/{publicId}/search"
+  ],
+  "assertions": {
+    "anonymous_is_rejected_by_go_session": true,
+    "workspace_returns_go_v3_contract": true,
+    "workspace_preserves_legacy_contract": true,
+    "unread_count_returns_go_v3_contract": true,
+    "recipient_search_returns_go_v3_contract": true,
+    "recipient_search_preserves_legacy_contract": true,
+    "conversation_detail_returns_go_v3_contract": true,
+    "conversation_detail_preserves_legacy_contract": true,
+    "message_search_returns_go_v3_contract": true,
+    "message_search_preserves_legacy_contract": true,
+    "message_search_returns_a_match": true,
+    "private_responses_disable_caching": true
+  },
+  "evidence": {
+    "statuses": {
+      "anonymous": 401,
+      "workspace": 200,
+      "unread": 200,
+      "recipients": 200,
+      "conversation": 200,
+      "search": 200
+    },
+    "conversation_public_id": "12d1481e-48e0-4253-af5f-da3193b5bb48",
+    "search_term": "Bonjour"
+  }
+}

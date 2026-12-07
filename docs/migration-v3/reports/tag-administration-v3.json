@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-05T10:40:22.5264122Z",
+  "passed": true,
+  "evidence": {
+    "tag_public_id": "e9c08949-ead6-4bd2-b764-277e1eaa4e62",
+    "updated_version": 2,
+    "source_rows": 0,
+    "migration_version": 106,
+    "created_version": 1,
+    "audits": 3,
+    "outbox_events": 3
+  },
+  "assertions": {
+    "source_catalog_is_exact_and_empty": true,
+    "migration_106_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "search_and_detail_are_native": true,
+    "update_is_versioned_and_replay_safe": true,
+    "stale_version_is_rejected": true,
+    "assigned_tag_is_counted_and_protected": true,
+    "deletion_and_replay_are_exact": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

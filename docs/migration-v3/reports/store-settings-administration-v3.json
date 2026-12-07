@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-15T07:15:49.8754903Z",
+  "passed": true,
+  "evidence": {
+    "final_version": 3,
+    "audits": 5,
+    "migration_version": 117,
+    "typed_columns": 10,
+    "initial_version": 1,
+    "declarative_guards": 2,
+    "outbox_events": 5
+  },
+  "assertions": {
+    "source_catalog_is_exact": true,
+    "migration_117_applied": true,
+    "the_settings_are_a_typed_singleton": true,
+    "anonymous_administration_rejected": true,
+    "permission_is_required": true,
+    "settings_and_shelf_are_two_distinct_rights": true,
+    "a_fractional_rate_is_expressible": true,
+    "the_author_is_traced": true,
+    "replay_is_exact_and_conflicts_are_refused": true,
+    "a_rate_outside_zero_to_hundred_is_refused": true,
+    "a_store_selling_nothing_is_refused": true,
+    "an_optional_address_never_asked_is_refused": true,
+    "a_tracking_url_must_be_http": true,
+    "an_unknown_key_is_refused_not_ignored": true,
+    "only_a_published_product_is_featurable": true,
+    "the_shelf_keeps_its_order": true,
+    "reordering_is_atomic": true,
+    "shelf_replay_is_exact": true,
+    "the_shelf_offers_only_published_products": true,
+    "an_empty_selection_empties_the_shelf": true,
+    "next_admin_page_preserves_current_design": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect": true,
+    "api_and_web_are_both_live": true
+  }
+}

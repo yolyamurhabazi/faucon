@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-09-23T14:37:20.201917829Z",
+  "run": {
+    "id": "94db81e5-d924-4edd-ad25-479a161eba79",
+    "status": "reconciled",
+    "source": "laravel-mysql",
+    "source_database": "lms",
+    "manifest_sha256": "325a243d8b4a5a45f16f30872e4a9f0347189a495ea5adf2d66cc6f8b10cd765",
+    "catalog_sha256": "d10eca00760bce4612af536e811008543c6a747ac31e8f8c253e053f102a86c6",
+    "snapshot_generated_at": "2026-09-23T14:58:10+02:00",
+    "load_started_at": "2026-09-23T14:58:55.99459+02:00",
+    "load_completed_at": "2026-09-23T15:13:35.814437+02:00",
+    "metadata": {
+      "batch_size": 500,
+      "domain_filter": null,
+      "schema_version": 2,
+      "source_position": {
+        "file": "binlog.000091",
+        "type": "mysql-binlog",
+        "position": 1125623,
+        "executed_gtid_set": ""
+      }
+    }
+  },
+  "staging": {
+    "expected_tables": 408,
+    "loaded_tables": 408,
+    "expected_rows": 2127,
+    "loaded_rows": 2127,
+    "batch_count": 104,
+    "loaded_batches": 104,
+    "physical_rows": 2127,
+    "failed_tables": 0,
+    "failed_batches": 0,
+    "unresolved_quarantine_rows": 0,
+    "materialized_current_rows": 2127,
+    "captured_delta_events": 2,
+    "applied_delta_events": 2,
+    "unapplied_delta_events": 0,
+    "open_delta_apply_failures": 0,
+    "unreviewed_schema_events": 0,
+    "checkpoint_file": "binlog.000092",
+    "checkpoint_position": 2880
+  },
+  "reconciliation": [
+    {
+      "domain": "identity",
+      "checks": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "domain": "migration",
+      "checks": 413,
+      "passed": 413,
+      "failed": 0
+    },
+    {
+      "domain": "research",
+      "checks": 23,
+      "passed": 23,
+      "failed": 0
+    }
+  ],
+  "target": {
+    "accounts": 7,
+    "roles": 4,
+    "permissions": 683,
+    "role_permissions": 793,
+    "research_records": 1,
+    "research_subjects": 5
+  },
+  "assertions": [
+    {
+      "name": "staging_tables_match",
+      "passed": true,
+      "actual": {
+        "expected": 408,
+        "failed": 0,
+        "loaded": 408
+      }
+    },
+    {
+      "name": "staging_rows_match",
+      "passed": true,
+      "actual": {
+        "expected": 2127,
+        "loaded": 2127,
+        "physical": 2127
+      }
+    },
+    {
+      "name": "all_batches_loaded",
+      "passed": true,
+      "actual": {
+        "failed": 0,
+        "loaded": 104,
+        "total": 104
+      }
+    },
+    {
+      "name": "no_unresolved_quarantine",
+      "passed": true,
+      "actual": {
+        "rows": 0
+      }
+    },
+    {
+      "name": "all_reconciliation_checks_passed",
+      "passed": true,
+      "actual": {
+        "domains": 3,
+        "failed": 0
+      }
+    },
+    {
+      "name": "no_unreviewed_schema_drift",
+      "passed": true,
+      "actual": {
+        "events": 0
+      }
+    },
+    {
+      "name": "current_state_materialized",
+      "passed": true,
+      "actual": {
+        "active": 2127,
+        "expected": 2127
+      }
+    },
+    {
+      "name": "delta_backlog_applied",
+      "passed": true,
+      "actual": {
+        "applied": 2,
+        "captured": 2,
+        "open_failures": 0,
+        "unapplied": 0
+      }
+    }
+  ]
+}

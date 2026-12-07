@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-18T20:27:35.1540903Z",
+  "security": {
+    "anonymous_seller": 401,
+    "anonymous_admin": 401,
+    "non_admin": 403,
+    "missing_request_csrf": 403,
+    "missing_completion_csrf": 403,
+    "unsafe_provider_proof": 422,
+    "immutable_sql_update": true,
+    "provider_reference_storage": "64|0001|0|0"
+  },
+  "idempotency": {
+    "request_replay_status": 201,
+    "same_request": true,
+    "completion_replay_status": 200,
+    "same_transaction": true,
+    "duplicate_provider_reference": 409
+  },
+  "balance": {
+    "reserved_available_minor": 4000,
+    "overdrawn_status": 409,
+    "final_ledger_minor": 4000,
+    "final_pending_minor": 0,
+    "final_available_minor": 4000,
+    "final_completed_minor": 6000
+  },
+  "interface": {
+    "admin_list": 200,
+    "seller_list": 200,
+    "journal": 200,
+    "journal_exact_result": true,
+    "seller_page": 200,
+    "admin_page": 200,
+    "journal_page": 200,
+    "seller_workspace": true,
+    "admin_workspace": true,
+    "journal_workspace": true
+  },
+  "persistence": {
+    "requests_and_ledger": "2|completed:6000,rejected:1000|2:6000:6000",
+    "audit_and_outbox": "4|4|1",
+    "completed_status": "completed",
+    "rejected_status": "rejected"
+  }
+}

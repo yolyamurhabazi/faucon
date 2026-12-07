@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-22T07:10:42.6742482Z",
+  "passed": true,
+  "targets": {
+    "windows_api": "http://127.0.0.1:8081",
+    "wsl_api": "http://172.31.68.38:8081",
+    "next_web": "http://127.0.0.1:3000"
+  },
+  "assertions": {
+    "windows_dependencies_ready": true,
+    "wsl_dependencies_ready": true,
+    "next_bff_live": true,
+    "shared_social_feed": true,
+    "compared_public_ids": [
+      "a486e509-5259-4a63-8a8f-7a383755bfea",
+      "53add431-ea53-4f3a-8e8e-ebd348b76699",
+      "9548a898-dac3-4f24-b9b5-27e89461e7f3",
+      "4038a18d-d515-4e07-9f89-c0efb5fa884a",
+      "5e144491-bd1a-4d7c-9fc9-7311c95e7cff"
+    ]
+  },
+  "notes": [
+    "The Windows and WSL API processes remain independent while sharing the migrated PostgreSQL and Redis services.",
+    "Only public identifiers are stored in this proof; no account, session, cookie, credential, or private payload is recorded.",
+    "Next.js selects the ready Windows API first and falls back to the WSL API when the Windows process is absent."
+  ]
+}

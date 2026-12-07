@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T22:51:25.2070880Z",
+  "status": "PASS",
+  "database": "lms_v3_test",
+  "retention": {
+    "grace_seconds": 86400,
+    "old_keys_removed": true,
+    "recent_key_preserved": true,
+    "deleted_in_cycle": 2
+  },
+  "security": {
+    "aggregate_audit": true,
+    "key_logged": false,
+    "bounded_batch": 10000
+  }
+}

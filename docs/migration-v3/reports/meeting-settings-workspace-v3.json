@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T14:11:18.0438259Z",
+  "assertions": {
+    "migration_version_85": true,
+    "windows_and_linux_require_session": true,
+    "bff_authenticated_read": true,
+    "csrf_required": true,
+    "settings_saved": true,
+    "settings_replay_idempotent": true,
+    "divergent_replay_rejected": true,
+    "slot_created": true,
+    "slot_replay_idempotent": true,
+    "overlapping_slot_rejected": true,
+    "windows_linux_contract_equal": true,
+    "native_page_authenticated": true,
+    "deletion_replay_idempotent": true,
+    "persistence_audited": true,
+    "openapi_four_operations": true,
+    "repository_security_tests": true
+  },
+  "evidence": {
+    "persistence": "1|0|3|3",
+    "slot_public_id": "0e420141-57a7-46d3-b897-cbdba635e5e2"
+  },
+  "result": "passed"
+}

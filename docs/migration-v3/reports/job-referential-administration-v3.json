@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-19T06:10:11.0906038Z",
+  "passed": true,
+  "evidence": {
+    "database": "lms_v3_test",
+    "experience_audits": 4,
+    "employment_audits": 4,
+    "source_rows": 0,
+    "structural_guards": 10,
+    "migration_version": 119,
+    "initial_fingerprint": "0|0|0|0"
+  },
+  "assertions": {
+    "source_catalog_is_exact": true,
+    "migration_119_applied": true,
+    "the_two_referentials_are_writable_and_bounded": true,
+    "the_job_foreign_keys_still_set_null": true,
+    "anonymous_administration_rejected": true,
+    "the_two_permissions_stay_separate": true,
+    "creation_works_on_both": true,
+    "a_duplicate_title_is_refused_on_both": true,
+    "the_same_title_in_another_locale_is_allowed": true,
+    "an_entry_without_icon_is_refused_by_api_and_database": true,
+    "a_short_title_and_an_unknown_key_are_refused": true,
+    "replay_is_exact_and_conflicts_are_refused": true,
+    "an_entry_carried_by_a_job_cannot_be_deleted": true,
+    "the_listing_counts_the_jobs": true,
+    "deletion_succeeds_once_free_and_replays_exactly": true,
+    "next_admin_pages_preserve_current_design": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_without_get_mutations": true,
+    "api_and_web_are_both_live": true
+  }
+}

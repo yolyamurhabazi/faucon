@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-14T13:42:00.7963402Z",
+  "passed": true,
+  "evidence": {
+    "derivatives": 12,
+    "migration_version": 113,
+    "source_rows": 4,
+    "rust_version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+    "clamped_variants": 0,
+    "files_verified": 12,
+    "expected_jobs": 4,
+    "rust_unit_tests": 14,
+    "requested_widths": [
+      160,
+      320,
+      640
+    ]
+  },
+  "assertions": {
+    "source_catalog_is_exact": true,
+    "migration_109_applied": true,
+    "media_schema_is_the_only_rust_surface": true,
+    "rust_release_build_succeeds": true,
+    "rust_formatting_is_clean": true,
+    "rust_unit_tests_pass": true,
+    "go_enqueues_every_image": true,
+    "enqueue_is_idempotent": true,
+    "worker_drains_the_queue": true,
+    "every_requested_width_is_recorded": true,
+    "each_job_is_claimed_once": true,
+    "files_exist_and_digests_match": true,
+    "worker_never_upscales": true,
+    "worker_is_deterministic": true,
+    "claim_is_exclusive_under_concurrency": true,
+    "traversal_source_is_refused": true,
+    "rust_writes_no_business_table": true,
+    "every_derivative_declares_its_worker": true
+  }
+}

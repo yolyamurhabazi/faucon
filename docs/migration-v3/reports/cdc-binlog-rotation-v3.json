@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-06T13:47:54.6792919Z",
+  "supervisor_process_id": 23160,
+  "health_before": {
+    "schema_version": 1,
+    "checked_at": "2026-10-06T13:47:35.931997387Z",
+    "healthy": true,
+    "run_id": "94db81e5-d924-4edd-ad25-479a161eba79",
+    "capture_worker": "capture:DESKTOP-PSQ76CT:3298",
+    "capture_status": "healthy",
+    "capture_heartbeat_at": "2026-10-06T13:47:26.467079Z",
+    "capture_heartbeat_age_seconds": 9,
+    "last_apply_success_at": "2026-10-06T13:47:34.994203Z",
+    "checkpoint_file": "binlog.000094",
+    "checkpoint_position": 822,
+    "checkpoint_updated_at": "2026-10-06T15:41:02.138942+02:00",
+    "backlog_events": 0,
+    "backlog_transactions": 0,
+    "oldest_backlog_age_seconds": 0,
+    "open_apply_failures": 0,
+    "unreviewed_schema_events": 0,
+    "reasons": null
+  },
+  "rotation": {
+    "status": "rotated",
+    "before": {
+      "file": "binlog.000094",
+      "position": 822
+    },
+    "after": {
+      "file": "binlog.000095",
+      "position": 158
+    }
+  },
+  "checkpoint_before": "binlog.000094|822|4",
+  "checkpoint_after": "binlog.000095|822|6",
+  "delta_counts_before": "4|4|4",
+  "delta_counts_after": "6|6|6",
+  "reversible_probe": {
+    "committed_changes": 2,
+    "source_value": "1786648548",
+    "target_value": "1786648548",
+    "restored_equal": true
+  },
+  "health_after": {
+    "schema_version": 1,
+    "checked_at": "2026-10-06T13:47:54.628690877Z",
+    "healthy": true,
+    "run_id": "94db81e5-d924-4edd-ad25-479a161eba79",
+    "capture_worker": "capture:DESKTOP-PSQ76CT:3298",
+    "capture_status": "healthy",
+    "capture_heartbeat_at": "2026-10-06T13:47:46.729253Z",
+    "capture_heartbeat_age_seconds": 7,
+    "last_apply_success_at": "2026-10-06T13:47:53.158735Z",
+    "checkpoint_file": "binlog.000095",
+    "checkpoint_position": 822,
+    "checkpoint_updated_at": "2026-10-06T15:47:46.723868+02:00",
+    "backlog_events": 0,
+    "backlog_transactions": 0,
+    "oldest_backlog_age_seconds": 0,
+    "open_apply_failures": 0,
+    "unreviewed_schema_events": 0,
+    "reasons": null
+  }
+}

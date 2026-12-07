@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-20T17:56:06.4096318Z",
+  "security": {
+    "anonymous_admin": 401,
+    "missing_csrf": 403,
+    "foreign_order_documents": 404,
+    "immutable_document": true,
+    "private_email_audit_outbox": "0|0"
+  },
+  "rules": {
+    "create": 201,
+    "replay_same_rule": true,
+    "overlap": 409,
+    "list_exact": true,
+    "updated_status": "inactive"
+  },
+  "calculation": {
+    "subtotal_minor": 10000,
+    "tax_minor": 1500,
+    "total_minor": 11500,
+    "country": "ZA",
+    "evidence": "customer_declared",
+    "rate_basis_points": 1500
+  },
+  "documents": {
+    "receipt_count": 1,
+    "receipt_number": "RCT-2026-00000005",
+    "receipt_hash_length": 64,
+    "credit_count": 1,
+    "receipt_total_minor": 11500,
+    "receipt_tax_minor": 1500
+  },
+  "summary": {
+    "receipt_delta": 1,
+    "credit_delta": 1,
+    "net_tax_unchanged": true,
+    "net_total_unchanged": true
+  },
+  "interface": {
+    "admin_page": 200,
+    "admin_workspace": true,
+    "receipt_page": 200,
+    "receipt_workspace": true,
+    "purchase_page": 200,
+    "purchase_receipt_link": true
+  }
+}

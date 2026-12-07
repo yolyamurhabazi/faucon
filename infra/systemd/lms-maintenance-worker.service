@@ -1,0 +1,28 @@
+[Unit]
+Description=LMS v3 bounded platform maintenance worker
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lms
+Group=lms
+WorkingDirectory=/srv/lms/apps/backend
+EnvironmentFile=/etc/lms/platform.env
+ExecStart=/srv/lms/bin/maintenance-worker -batch 500 -interval 5m -idempotency-grace 24h
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

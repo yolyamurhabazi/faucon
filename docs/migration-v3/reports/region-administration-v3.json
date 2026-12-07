@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-03T05:49:33.5765822Z",
+  "passed": true,
+  "evidence": {
+    "district_public_id": "a963fa2a-d604-4cbf-b491-d0c835fa20d7",
+    "created_version": 1,
+    "migration_version": 103,
+    "audits": 7,
+    "province_public_id": "98060370-1da5-4bbc-bf69-7cefd73249f0",
+    "country_public_id": "5b1a3c01-197d-472d-b0b7-36db7f471e26",
+    "outbox_events": 7,
+    "city_public_id": "618e7cc6-d254-469c-b356-972445c09c9c",
+    "updated_version": 2
+  },
+  "assertions": {
+    "migration_103_applied": true,
+    "anonymous_administration_rejected": true,
+    "native_catalog_is_paginated": true,
+    "next_admin_page_preserves_current_design": true,
+    "country_creation_and_exact_replay_work": true,
+    "conflicting_replay_is_rejected": true,
+    "full_hierarchy_is_created": true,
+    "inconsistent_hierarchy_is_rejected": true,
+    "filters_and_detail_are_native": true,
+    "update_is_versioned_and_replay_safe": true,
+    "stale_version_is_rejected": true,
+    "parent_with_children_cannot_be_deleted": true,
+    "child_deletion_and_replay_are_exact": true,
+    "public_compatibility_catalog_sees_native_data": true,
+    "audit_and_safe_outbox_are_complete": true,
+    "legacy_routes_redirect_safely": true,
+    "api_and_web_are_both_live": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-23T08:49:17.8010951Z",
+  "windows_api": "http://127.0.0.1:8081",
+  "linux_api": "http://172.31.68.38:8081",
+  "web": "http://127.0.0.1:3000",
+  "assertions": {
+    "windows_svg": true,
+    "linux_contract_equal": true,
+    "next_legacy_contract_equal": true,
+    "requested_palette_preserved": true,
+    "known_legacy_account_supported": true,
+    "dimensions_bounded": true,
+    "xml_injection_escaped": true,
+    "immutable_cache": true,
+    "restrictive_svg_policy": true,
+    "invalid_identifier_hidden": true,
+    "private_fields_absent": true
+  },
+  "result": "passed"
+}

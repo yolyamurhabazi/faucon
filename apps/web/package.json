@@ -1,0 +1,36 @@
+{
+  "name": "@lms/web",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "sync:assets": "node scripts/sync-theme-assets.mjs",
+    "predev": "npm run sync:assets",
+    "dev": "next dev --webpack -p 3000",
+    "prebuild": "npm run sync:assets",
+    "build": "next build",
+    "prestart": "npm run sync:assets",
+    "start": "next start -p 3000",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "quality": "npm run lint && npm run typecheck && npm run build",
+    "migration:verify": "pwsh -NoProfile -File ../../scripts/platform/verify-hybrid-migration.ps1"
+  },
+  "dependencies": {
+    "next": "16.3.8",
+    "qrcode": "^1.5.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.3.8",
+    "typescript": "6.0.3"
+  }
+}

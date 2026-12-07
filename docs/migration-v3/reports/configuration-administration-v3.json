@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-01T19:03:38.0064241Z",
+  "passed": true,
+  "evidence": {
+    "outbox_events": 1,
+    "restored_version": 3,
+    "migration_version": 93,
+    "updated_version": 2,
+    "initial_version": 1,
+    "private_event_copies": 0,
+    "audit_events": 1
+  },
+  "assertions": {
+    "migration_93_applied": true,
+    "anonymous_administration_rejected": true,
+    "permitted_configuration_loaded": true,
+    "next_admin_page_is_native": true,
+    "update_is_versioned": true,
+    "exact_replay_is_idempotent": true,
+    "conflicting_replay_is_rejected": true,
+    "stale_version_is_rejected": true,
+    "public_projection_changes_without_secret": true,
+    "audit_and_safe_outbox_are_recorded": true,
+    "original_configuration_is_restored": true,
+    "legacy_settings_redirects_to_next": true
+  }
+}
